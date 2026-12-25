@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { CATEGORIES, CATEGORY_KEYS } from "@/lib/catalog";
-import { readCart } from "@/server/cart";
+import { loadCart, readCart } from "@/server/cart";
 import { getUser } from "@/server/session";
 
 const navLink = "inline-flex min-h-11 items-center font-bold hover:text-pink";
 
 export async function Header() {
-  const [cart, user] = await Promise.all([readCart(), getUser()]);
+  const [cart, user] = await Promise.all([readCart().then(loadCart), getUser()]);
   const itemCount = cart.lines.reduce((sum, line) => sum + line.quantity, 0);
   return (
     <header className="bg-ink text-sm text-white">
