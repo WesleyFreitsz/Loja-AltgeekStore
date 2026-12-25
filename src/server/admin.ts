@@ -14,7 +14,7 @@ const artwork = (options: { src: string }[]) =>
   z.string().refine((src) => options.some((option) => option.src === src), "Escolha uma ilustração da lista");
 
 const productSchema = z.object({
-  name: text(60),
+  name: text(60).refine(slugify, "Use ao menos uma letra de A a Z ou um número"),
   description: text(400),
   details: z
     .string()
