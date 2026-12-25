@@ -47,7 +47,7 @@ it("a cartela fecha todas as linhas com qualquer quantidade de produtos", () => 
 
 it("o retorno do login só aceita caminho da própria loja", () => {
   expect(safeReturnPath("/checkout?a=1")).toBe("/checkout?a=1");
-  for (const path of ["//golpe.com", "/\\golpe.com", "https://golpe.com", "javascript:alert(1)", null]) {
+  for (const path of ["//golpe.com", "/.//golpe.com", "/x/..//golpe.com", "/\\golpe.com", "https://golpe.com", "javascript:alert(1)", null]) {
     expect(safeReturnPath(path)).toBe("/conta");
   }
 });
