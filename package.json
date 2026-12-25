@@ -1,43 +1,46 @@
 {
-  "name": "loja-next",
-  "version": "0.1.0",
+  "name": "altgeekstore",
+  "version": "1.0.0",
   "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "prisma generate && npx prisma db push --accept-data-loss && npm run prisma:seed && next build",
-    "prisma:seed": "npx tsx prisma/seed.ts",
-    "start": "next start",
-    "lint": "eslint"
+  "engines": {
+    "node": ">=22.12"
   },
-  "prisma": {
-    "seed": "npx tsx prisma/seed.ts"
+  "scripts": {
+    "dev": "next dev -p 3103",
+    "build": "prisma generate && prisma migrate deploy && next build",
+    "start": "next start -p 3103",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "db": "pglite-server --db=.pglite --port=5433 --max-connections=20",
+    "db:migrate": "prisma migrate deploy",
+    "db:seed": "tsx --env-file-if-exists=.env prisma/seed.ts",
+    "admin:create": "tsx --env-file-if-exists=.env scripts/create-admin.ts",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
-    "@prisma/adapter-better-sqlite3": "^7.8.0",
-    "@prisma/client": "^7.8.0",
-    "axios": "^1.16.0",
-    "better-sqlite3": "^12.9.0",
-    "clsx": "^2.1.1",
-    "framer-motion": "^12.38.0",
-    "lucide-react": "^1.14.0",
-    "next": "16.2.6",
-    "prisma": "^7.8.0",
-    "react": "19.2.4",
-    "react-dom": "19.2.4",
-    "react-hot-toast": "^2.6.0",
-    "tailwind-merge": "^3.6.0"
+    "@fontsource/dela-gothic-one": "^5.3.1",
+    "@fontsource/zen-kaku-gothic-new": "^5.3.2",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "next": "^16.5.3",
+    "prisma": "^7.10.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "@types/better-sqlite3": "^7.6.13",
-    "@types/node": "^20",
+    "@electric-sql/pglite": "0.6.4",
+    "@electric-sql/pglite-socket": "0.3.5",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "dotenv": "^17.4.2",
     "eslint": "^9",
-    "eslint-config-next": "16.2.6",
-    "tailwindcss": "^4",
-    "tsx": "^4.21.0",
-    "typescript": "^5"
+    "eslint-config-next": "^16.5.3",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   }
 }

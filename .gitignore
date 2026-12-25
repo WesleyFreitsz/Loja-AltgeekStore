@@ -32,6 +32,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -49,11 +50,5 @@ skills-lock.json
 CLAUDE.md
 AGENTS.md
 
-# misc tools and local db
-/.stitch/
-dev.db
-dev.db-journal
-prisma/dev.db
-prisma/dev.db-shm
-prisma/dev.db-wal
-/public_legacy/
+# local database
+/.pglite/
