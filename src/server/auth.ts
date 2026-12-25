@@ -62,7 +62,7 @@ export async function signUp(input: { name: string; email: string; password: str
 
 async function registerAttempt(key: string, limit: number): Promise<void> {
   const since = new Date(Date.now() - ATTEMPT_WINDOW_MS);
-  await prisma.loginAttempt.deleteMany({ where: { key, createdAt: { lt: since } } });
+  await prisma.loginAttempt.deleteMany({ where: { createdAt: { lt: since } } });
   await prisma.loginAttempt.create({ data: { key } });
   if ((await prisma.loginAttempt.count({ where: { key } })) > limit) {
     throw new AppError("Muitas tentativas seguidas. Espere 15 minutos e tente de novo.");
