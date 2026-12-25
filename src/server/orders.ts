@@ -4,7 +4,7 @@ import type { OrderStatus } from "@/generated/prisma/enums";
 import { ADMIN_STEPS, ORDER_STATUSES, TRANSITIONS } from "@/lib/order-status";
 import type { CartLine } from "./cart";
 import { prisma } from "./db";
-import { AppError, isUniqueViolation } from "./errors";
+import { AppError } from "./errors";
 import { paymentProvider } from "./payments";
 import { findValidCoupon, priceOrder, sumLines } from "./pricing";
 
@@ -146,7 +146,7 @@ export async function placeOrder(userId: string, input: PlaceOrderInput): Promis
   try {
     order = await reserveStockAndSave(userId, input);
   } catch (error) {
-    const winner = isUniqueViolation(error) && (await findPlaced());
+    const winner = await findPlaced();
     if (winner) return winner;
     throw error;
   }

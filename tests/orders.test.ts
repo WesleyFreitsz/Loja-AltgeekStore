@@ -51,13 +51,13 @@ describe("checkout", () => {
     expect(await stockOf(available.id)).toBe(5);
   });
 
-  it("clique duplo gera um pedido só", async () => {
+  it("clique duplo na última unidade gera um pedido só e não acusa falta de estoque", async () => {
     const { id: userId } = await createCustomer();
-    const variant = await createVariant(5);
+    const variant = await createVariant(1);
     const input = { ...address, checkoutKey: randomUUID(), lines: [{ variantId: variant.id, quantity: 1 }] };
     const [first, second] = await Promise.all([placeOrder(userId, input), placeOrder(userId, input)]);
     expect(second.id).toBe(first.id);
-    expect(await stockOf(variant.id)).toBe(4);
+    expect(await stockOf(variant.id)).toBe(0);
   });
 });
 
