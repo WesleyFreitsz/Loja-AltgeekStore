@@ -86,10 +86,10 @@ const CLOSED_TEXT: Partial<Record<Order["status"], string>> = {
 
 function Tracking({ order }: { order: Order }) {
   const steps = [
-    { label: "Pedido feito", date: order.createdAt, Icon: ReceiptIcon, face: "#ffe45c" },
-    { label: "Pix confirmado", date: order.paidAt, Icon: PaidIcon, face: "#7de8e0" },
-    { label: "Enviado", date: order.shippedAt, Icon: TruckIcon, face: "#ffb8e0" },
-    { label: "Entregue", date: order.deliveredAt, Icon: BoxIcon, face: "#cdb4f5" },
+    { label: "Pedido feito", date: order.createdAt, Icon: ReceiptIcon, face: "#f2c14b" },
+    { label: "Pix confirmado", date: order.paidAt, Icon: PaidIcon, face: "#cdb4f5" },
+    { label: "Enviado", date: order.shippedAt, Icon: TruckIcon, face: "#ff9ccf" },
+    { label: "Entregue", date: order.deliveredAt, Icon: BoxIcon, face: "#e9a9bd" },
   ];
   const visible = order.closedAt ? steps.filter(({ date }) => date) : steps;
   return (

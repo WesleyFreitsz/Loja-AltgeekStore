@@ -9,8 +9,9 @@
 .sticker {
   --fold: 0%;
   --fold-time: 460ms;
+  --thickness: drop-shadow(0.5px 1.5px 0 #cbbade) drop-shadow(1px 2px 1.5px rgb(44 0 81 / 0.3)) drop-shadow(4px 8px 7px rgb(44 0 81 / 0.17));
   position: relative;
-  width: min(100cqw, 100cqh);
+  width: calc(min(100cqw, 100cqh) * 0.94);
   aspect-ratio: 1;
 }
 
@@ -37,7 +38,7 @@
 }
 
 .sticker-mark::after {
-  background: linear-gradient(135deg, transparent 62%, rgb(44 0 81 / 0.42) 71%, transparent 84%);
+  background: linear-gradient(135deg, transparent 69%, rgb(44 0 81 / 0.42) 78%, transparent 91%);
   opacity: 0;
 }
 
@@ -52,7 +53,17 @@
 }
 
 .sticker-lift {
-  filter: drop-shadow(0.5px 1.5px 0 #cbbade) drop-shadow(1px 2px 1.5px rgb(44 0 81 / 0.3)) drop-shadow(4px 8px 7px rgb(44 0 81 / 0.17));
+  filter: var(--thickness);
+}
+
+.sticker-print {
+  position: absolute;
+  bottom: -3%;
+  left: -3%;
+  width: 38%;
+  height: auto;
+  rotate: -9deg;
+  filter: var(--thickness);
 }
 
 .sticker-fold {
@@ -98,7 +109,7 @@
 .sticker-back::before {
   content: "";
   mask: var(--art) center / contain no-repeat;
-  background: linear-gradient(135deg, #e6dcf1 60%, #8f78ab 70.5%, #cdbce0 72.5%, #fdfbff 75.5%, #ece4f5 80%, #d3c5e3);
+  background: linear-gradient(135deg, #e6dcf1 67%, #8f78ab 77.5%, #cdbce0 79.5%, #fdfbff 82.5%, #ece4f5 87%, #d3c5e3);
 }
 
 .sticker-gloss,
@@ -114,9 +125,9 @@
     transparent 30.2% 44%,
     rgb(255 255 255 / 0.2) 44.2%,
     rgb(255 255 255 / 0.1) 50%,
-    transparent 50.2% 62%,
-    rgb(255 255 255 / 0.4) 70%,
-    transparent 71.5%
+    transparent 50.2% 69%,
+    rgb(255 255 255 / 0.4) 77%,
+    transparent 78.5%
   );
 }
 
@@ -142,6 +153,15 @@
   transition: transform 700ms var(--ease-out);
 }
 
+.sticker-holo.sticker-streaks {
+  mix-blend-mode: screen;
+  opacity: 0.24;
+}
+
+.sticker-streaks::before {
+  background: repeating-linear-gradient(115deg, transparent 0 14%, #ff5fae 20%, #ffd87a 25%, #7be0d0 30%, #9b7bff 35%, transparent 41% 50%);
+}
+
 [data-tilts] .sticker-lift {
   transform: perspective(60rem) rotateX(calc(var(--light-y, 0) * -18deg)) rotateY(calc(var(--light-x, 0) * 22deg));
   transition: transform 700ms var(--ease-out);
@@ -149,7 +169,7 @@
 
 @media (hover: hover) {
   .peels:hover .sticker {
-    --fold: 29%;
+    --fold: 22%;
   }
 
   .peels:hover .sticker-mark::after {
@@ -159,7 +179,7 @@
 
 .peels:focus-visible .sticker,
 .peels:active .sticker {
-  --fold: 29%;
+  --fold: 22%;
 }
 
 .peels:focus-visible .sticker-mark::after,

@@ -1,7 +1,7 @@
 .btn {
-  --top: #b0387c;
-  --face: #a13470;
-  --foot: #8a2c60;
+  --top: #c81e6a;
+  --face: #b0145a;
+  --foot: #8c0d46;
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -96,9 +96,9 @@
   }
 
   .btn-purple:hover:not(:disabled) {
-    --top: #b0387c;
-    --face: #a13470;
-    --foot: #8a2c60;
+    --top: #c81e6a;
+    --face: #b0145a;
+    --foot: #8c0d46;
   }
 }
 
