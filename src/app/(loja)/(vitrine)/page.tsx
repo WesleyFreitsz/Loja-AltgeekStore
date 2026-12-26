@@ -38,7 +38,7 @@ export default async function HomePage() {
     <>
       {hero ? (
         <HeroPile art={hero.image} images={pile} tone={TONES[hero.tone].paper}>
-          <h1 className="title-cut text-3xl lg:text-[min(5.8vw,5rem)]">{hero.title}</h1>
+          <h1 className="title-cut text-3xl lg:text-[min(5.6vw,4.75rem)]">{hero.title}</h1>
           <p className="mt-6 max-w-[34ch] text-lg">{hero.subtitle}</p>
           <Link href={hero.link} className="btn mt-7">
             Ver os produtos
