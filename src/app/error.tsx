@@ -3,7 +3,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 
-export default function ErrorPage({ reset }: { reset: () => void }) {
+export default function ErrorPage({ retry }: { retry: () => void }) {
   return (
     <main className="grid grow place-items-center px-4 py-14">
       <div className="sheet w-full max-w-lg" role="alert">
@@ -16,7 +16,7 @@ export default function ErrorPage({ reset }: { reset: () => void }) {
           </div>
           <h1 className="title-cut mt-7 text-2xl">Deu erro do nosso lado</h1>
           <p className="mt-4">Saiu torto da impressão. Sua sacola continua guardada.</p>
-          <button type="button" onClick={reset} className="btn mt-7">
+          <button type="button" onClick={retry} className="btn mt-7">
             Carregar de novo
           </button>
         </div>
