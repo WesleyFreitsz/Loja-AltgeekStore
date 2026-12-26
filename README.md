@@ -1,14 +1,18 @@
 # AltGeekStore
 
-Loja de roupa geek de demonstração, com o caminho de compra inteiro: catálogo com filtro na URL, estoque por tamanho, carrinho, cupom, checkout, Pix e acompanhamento do pedido. O painel cuida de produtos, estoque, pedidos, cupons, banners e mensagens.
+Loja de roupa geek de demonstração, com o caminho de compra inteiro: catálogo com filtro na URL, estoque por tamanho, sacola, cupom, checkout, Pix e acompanhamento do pedido. O painel cuida de produtos, estoque, pedidos, cupons, banners e mensagens.
 
 Nada é cobrado nem enviado. Os produtos são desenhos feitos para o projeto, e a loja não pede cartão nem CPF.
 
-Feita com Next.js 16, React 19, TypeScript, Prisma, PostgreSQL e Tailwind 4.
+A loja é uma cartela de adesivos: a ponta do produto levanta quando o mouse passa, comprar descola o adesivo e ele voa até a sacola. A pilha do topo é uma cena em Three.js, carregada depois da página. Sem WebGL, entra uma versão em imagem.
+
+Feita com Next.js 16, React 19, TypeScript, Prisma, PostgreSQL, Tailwind 4 e Three.js.
+
+Projeto de portfólio, sem fins comerciais.
 
 ## Uma decisão que vale contar
 
-O navegador nunca diz quanto custa. O carrinho guarda só o tamanho escolhido e a quantidade. Na hora do pedido, o servidor relê preço, cupom e estoque e faz tudo numa transação:
+O navegador nunca diz quanto custa. A sacola guarda só o tamanho escolhido e a quantidade. Na hora do pedido, o servidor relê preço, cupom e estoque e faz tudo numa transação:
 
 1. Baixa o estoque com um `UPDATE` que só funciona se ainda houver peça suficiente. Se duas pessoas disputam a última unidade, uma compra e a outra recebe o aviso de que acabou.
 2. Grava o pedido com nome, tamanho e preço daquele momento.
@@ -62,3 +66,4 @@ Em produção, `npm run build` aplica as migrações e não cria dado nenhum. O 
 - O limite de tentativas de login por IP confia no cabeçalho `x-forwarded-for`, então precisa de um proxy que o preencha. O limite por e-mail não depende disso.
 - O catálogo mostra até 60 produtos, sem paginação.
 - As ilustrações de produto e banner são escolhidas de uma lista. Não há envio de imagem.
+- O reflexo holográfico segue o mouse no computador e a inclinação no Android. No iPhone fica parado, porque o iOS só libera o sensor depois de um pedido de permissão.
