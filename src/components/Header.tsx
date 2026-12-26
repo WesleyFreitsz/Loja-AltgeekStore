@@ -60,7 +60,7 @@ export async function Header() {
             {itemCount > 0 && (
               <span className="bag-count">
                 {itemCount}
-                <span className="sr-only"> itens</span>
+                <span className="sr-only"> {itemCount === 1 ? "item" : "itens"}</span>
               </span>
             )}
           </Link>
