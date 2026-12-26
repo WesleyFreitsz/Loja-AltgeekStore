@@ -142,7 +142,7 @@ const banners: Prisma.BannerCreateManyInput[] = [
   },
   {
     title: "Cupom INAUGURA20",
-    subtitle: "20% de desconto em tudo. Cole o código no carrinho.",
+    subtitle: "20% de desconto em tudo. Cole o código na sacola.",
     image: "/stickers/presente.png",
     link: "/catalogo",
     tone: "YELLOW",

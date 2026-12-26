@@ -49,7 +49,7 @@ export async function addLine(variantId: string): Promise<void> {
   const cart = await readCart();
   const line = cart.lines.find((candidate) => candidate.variantId === variantId);
   if (line) line.quantity = Math.min(line.quantity + 1, variant.stock, MAX_PER_LINE);
-  else if (cart.lines.length === MAX_LINES) throw new AppError(`O carrinho aceita até ${MAX_LINES} itens diferentes.`);
+  else if (cart.lines.length === MAX_LINES) throw new AppError(`A sacola aceita até ${MAX_LINES} itens diferentes.`);
   else cart.lines.push({ variantId, quantity: 1 });
   await writeCart(cart);
 }

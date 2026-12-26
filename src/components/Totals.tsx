@@ -21,8 +21,8 @@ export function Totals({ subtotalCents, discountCents, shippingCents, totalCents
       )}
       <dt>Frete</dt>
       <dd className="text-right">{shippingCents === 0 ? "Grátis" : formatCents(shippingCents)}</dd>
-      <dt className="mt-2 border-t-2 border-ink pt-2 text-lg font-bold">Total</dt>
-      <dd className="mt-2 border-t-2 border-ink pt-2 text-right font-display text-lg">{formatCents(totalCents)}</dd>
+      <dt className="receipt-rule mt-2 pt-2 text-lg font-bold">Total</dt>
+      <dd className="receipt-rule mt-2 pt-2 text-right font-display text-lg">{formatCents(totalCents)}</dd>
     </dl>
   );
 }

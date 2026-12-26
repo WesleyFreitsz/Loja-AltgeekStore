@@ -98,7 +98,7 @@ async function reserveStockAndSave(userId: string, input: PlaceOrderInput): Prom
     const items = lines
       .map(({ variantId, quantity }) => {
         const variant = variants.find(({ id }) => id === variantId);
-        if (!variant) throw new AppError("Um item do carrinho saiu da loja. Volte ao carrinho e confira.");
+        if (!variant) throw new AppError("Um item da sacola saiu da loja. Volte à sacola e confira.");
         const { name, image, priceCents } = variant.product;
         return { variantId, quantity, name, image, priceCents, size: variant.size };
       })
@@ -140,7 +140,7 @@ export async function placeOrder(userId: string, input: PlaceOrderInput): Promis
   const findPlaced = () => prisma.order.findFirst({ where: { checkoutKey: input.checkoutKey, userId } });
   const placed = await findPlaced();
   if (placed) return placed;
-  if (input.lines.length === 0) throw new AppError("Seu carrinho está vazio.");
+  if (input.lines.length === 0) throw new AppError("Sua sacola está vazia.");
   await expireStaleOrders();
   let order: Order;
   try {
