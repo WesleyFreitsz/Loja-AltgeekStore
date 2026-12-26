@@ -222,18 +222,31 @@
 }
 
 .coupon {
-  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(6.5rem, 34%);
-  align-items: center;
-  gap: 1rem;
-  padding: 1.5rem;
-  border-radius: var(--radius-lg);
+  grid-template-columns: minmax(0, 1fr) minmax(8rem, 36%);
+  filter: drop-shadow(1px 3px 0 #b5a0cc) drop-shadow(8px 16px 14px rgb(44 0 81 / 0.17));
+}
+
+.coupon > * {
+  --notch: 0.75rem;
+  --cut: 100%;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  padding: 1.75rem 1.25rem;
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
   background: linear-gradient(150deg, rgb(255 255 255 / 0.8), transparent 46%), linear-gradient(155deg, transparent 50%, rgb(44 0 81 / 0.1)), var(--tone);
-  box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.75),
-    1px 3px 0 #b5a0cc,
-    10px 20px 30px rgb(44 0 81 / 0.17);
+  background-origin: border-box;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.75);
+  mask:
+    radial-gradient(circle var(--notch) at var(--cut) 0, transparent 96%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at var(--cut) 100%, transparent 96%, #000) bottom / 100% 51% no-repeat;
+}
+
+.coupon > .coupon-stub {
+  --cut: 0%;
+  border-left: 3px dotted rgb(44 0 81 / 0.4);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
 }
 
 .bag {

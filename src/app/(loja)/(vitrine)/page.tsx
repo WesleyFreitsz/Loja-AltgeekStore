@@ -20,7 +20,9 @@ function BannerCoupon({ banner }: { banner: Banner }) {
           <span className="sr-only">: {banner.title}</span>
         </Link>
       </div>
-      <Image src={banner.image} alt="" width={330} height={330} className="die-cut h-auto w-full rotate-3" />
+      <div className="coupon-stub">
+        <Image src={banner.image} alt="" width={330} height={330} className="die-cut h-auto w-full rotate-3" />
+      </div>
     </section>
   );
 }
