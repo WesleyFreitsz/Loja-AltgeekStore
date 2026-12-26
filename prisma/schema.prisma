@@ -78,6 +78,7 @@ model Product {
   priceCents  Int
   category    Category
   image       String
+  storeUrl    String?
   active      Boolean    @default(true)
   createdAt   DateTime   @default(now())
   variants    Variant[]

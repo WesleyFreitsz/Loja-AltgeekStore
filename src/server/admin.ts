@@ -4,6 +4,7 @@ import { Category, CouponType, Tone } from "@/generated/prisma/enums";
 import { BANNER_ART, PRODUCT_ART } from "@/lib/artwork";
 import { SIZES } from "@/lib/catalog";
 import { centsFromInput } from "@/lib/money";
+import { isOfficialStoreUrl, OFFICIAL_STORE } from "@/lib/official-store";
 import { foldText, slugify } from "@/lib/text";
 import { prisma } from "./db";
 import { AppError, isUniqueViolation } from "./errors";
@@ -11,7 +12,7 @@ import { AppError, isUniqueViolation } from "./errors";
 const text = (max: number) => z.string().trim().min(1, "Preencha este campo").max(max, `Use até ${max} caracteres`);
 const checkbox = z.literal("on").optional().transform(Boolean);
 const artwork = (options: { src: string }[]) =>
-  z.string().refine((src) => options.some((option) => option.src === src), "Escolha uma ilustração da lista");
+  z.string().refine((src) => options.some((option) => option.src === src), "Escolha uma imagem da lista");
 
 const productSchema = z.object({
   name: text(60).refine(slugify, "Use ao menos uma letra de A a Z ou um número"),
@@ -23,6 +24,11 @@ const productSchema = z.object({
   price: centsFromInput.pipe(z.number().min(100, "O preço mínimo é R$ 1,00")),
   category: z.enum(Category),
   image: artwork(PRODUCT_ART),
+  storeUrl: z
+    .string()
+    .trim()
+    .refine((url) => !url || isOfficialStoreUrl(url), `Use um endereço que comece com ${OFFICIAL_STORE}`)
+    .transform((url) => url || null),
   active: checkbox,
 });
 
