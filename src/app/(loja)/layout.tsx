@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { HoloLight } from "@/components/HoloLight";
+import { OpenAtTop } from "@/components/OpenAtTop";
 
 export default function StoreLayout({ children }: { children: ReactNode }) {
   return (
@@ -15,6 +16,7 @@ export default function StoreLayout({ children }: { children: ReactNode }) {
       </main>
       <Footer />
       <HoloLight />
+      <OpenAtTop />
     </>
   );
 }
