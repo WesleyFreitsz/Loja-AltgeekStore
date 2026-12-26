@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, use, useActionState, useId, type ComponentProps, type ReactNode } from "react";
+import { createContext, use, useActionState, useId, type ComponentProps, type FormEventHandler, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 import type { FormState } from "@/lib/form-state";
 
@@ -8,15 +8,16 @@ const FormContext = createContext<FormState>({});
 
 interface ActionFormProps {
   action: (state: FormState, form: FormData) => Promise<FormState>;
+  onSubmit?: FormEventHandler<HTMLFormElement>;
   className?: string;
   children: ReactNode;
 }
 
-export function ActionForm({ action, className, children }: ActionFormProps) {
+export function ActionForm({ action, onSubmit, className, children }: ActionFormProps) {
   const [state, formAction] = useActionState(action, {});
   return (
     <FormContext value={state}>
-      <form action={formAction} className={className}>
+      <form action={formAction} onSubmit={onSubmit} className={className}>
         {children}
         <div aria-live="polite" className="col-span-full empty:hidden">
           {state.message && <p className="font-bold text-error">{state.message}</p>}
