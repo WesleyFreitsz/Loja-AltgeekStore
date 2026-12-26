@@ -71,7 +71,9 @@ export default async function CartPage() {
           <div className="card px-6 py-10 text-center">
             <Image src="/products/art/camiseta-spooky-vibes.webp" alt="" width={144} height={144} className="die-cut mx-auto mb-6 -rotate-6" />
             <h1 className="title-cut text-2xl">Sacola vazia</h1>
-            <p className="mt-4">Escolha uma peça e um tamanho para começar.</p>
+            <p className="mt-4">
+              {removedCount > 0 ? "O que estava aqui saiu da loja. Escolha outra peça." : "Escolha uma peça e um tamanho para começar."}
+            </p>
             <Link href="/catalogo" className="btn mt-7">
               Ver o catálogo
             </Link>
@@ -86,7 +88,11 @@ export default async function CartPage() {
   return (
     <div className="shell pt-9">
       <h1 className="title-cut text-2xl">Sacola</h1>
-      {removedCount > 0 && <p className="mt-4 font-bold text-error">Um item da sua sacola saiu da loja e foi retirado.</p>}
+      {removedCount > 0 && (
+        <p className="mt-4 font-bold text-error">
+          {removedCount === 1 ? "Um item da sua sacola saiu da loja e foi retirado." : `${removedCount} itens da sua sacola saíram da loja e foram retirados.`}
+        </p>
+      )}
       <div className="mt-4 grid items-start gap-10 lg:grid-cols-[1fr_23rem] lg:gap-14">
         <OpenBag images={contents}>
           <ul className="card px-4 sm:px-6">

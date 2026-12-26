@@ -29,6 +29,12 @@ export async function readCart(): Promise<Cart> {
   }
 }
 
+async function readSellingCart(): Promise<Cart> {
+  const cart = await readCart();
+  const { lines } = await loadCart(cart);
+  return { ...cart, lines: lines.map(({ variantId, quantity }) => ({ variantId, quantity })) };
+}
+
 async function writeCart(cart: Cart): Promise<void> {
   (await cookies()).set(COOKIE, JSON.stringify(cart), {
     httpOnly: true,
@@ -46,7 +52,7 @@ export async function clearCart(): Promise<void> {
 export async function addLine(variantId: string): Promise<void> {
   const variant = await prisma.variant.findFirst({ where: { id: variantId, stock: { gt: 0 }, product: { active: true } } });
   if (!variant) throw new AppError("Este tamanho acabou agora há pouco. Escolha outro.");
-  const cart = await readCart();
+  const cart = await readSellingCart();
   const line = cart.lines.find((candidate) => candidate.variantId === variantId);
   if (line) line.quantity = Math.min(line.quantity + 1, variant.stock, MAX_PER_LINE);
   else if (cart.lines.length === MAX_LINES) throw new AppError(`A sacola aceita até ${MAX_LINES} itens diferentes.`);
@@ -55,7 +61,7 @@ export async function addLine(variantId: string): Promise<void> {
 }
 
 export async function setQuantity(variantId: string, quantity: number): Promise<void> {
-  const cart = await readCart();
+  const cart = await readSellingCart();
   const lines = cart.lines
     .map((line) => (line.variantId === variantId ? { variantId, quantity: Math.min(quantity, MAX_PER_LINE) } : line))
     .filter((line) => line.quantity > 0);
