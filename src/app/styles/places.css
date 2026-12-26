@@ -178,6 +178,12 @@
   animation-delay: 0s;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .hero:not([data-scene="ready"]) .hero-still {
+    opacity: 1;
+  }
+}
+
 @keyframes settle {
   from {
     opacity: 0;

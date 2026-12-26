@@ -123,6 +123,7 @@
   font-size: var(--text-sm);
   font-weight: 700;
   line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .tile-label .price-tag {
