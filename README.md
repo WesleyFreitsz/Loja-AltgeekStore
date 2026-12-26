@@ -1,8 +1,8 @@
 # AltGeekStore
 
-Loja de roupa geek de demonstração, com o caminho de compra inteiro: catálogo com filtro na URL, estoque por tamanho, sacola, cupom, checkout, Pix e acompanhamento do pedido. O painel cuida de produtos, estoque, pedidos, cupons, banners e mensagens.
+Demonstração de loja para a Alt Geek Store, com o caminho de compra inteiro: catálogo com filtro na URL, estoque por tamanho, sacola, cupom, checkout, Pix e acompanhamento do pedido. O painel cuida de produtos, estoque, pedidos, cupons, banners e mensagens.
 
-Nada é cobrado nem enviado. Os produtos são desenhos feitos para o projeto, e a loja não pede cartão nem CPF.
+Os 16 produtos existem e estão à venda na [loja oficial, na Uma Penca](https://umapenca.com/altgeekstore/). Nome, descrição e preço são os de lá, copiados em 26/12/2026, e cada página de produto tem um botão para o anúncio de verdade. A compra feita neste site é simulada: nada é cobrado nem enviado, e a loja não pede cartão nem CPF. Estoque, frete e cupons são de demonstração.
 
 A loja é uma cartela de adesivos: a ponta do produto levanta quando o mouse passa, comprar descola o adesivo e ele voa até a sacola. A pilha do topo é uma cena em Three.js, carregada depois da página. Sem WebGL, entra uma versão em imagem.
 
@@ -43,6 +43,8 @@ A loja abre em http://localhost:3103.
 
 Para entrar no painel, preencha `ADMIN_EMAIL` e `ADMIN_PASSWORD` no `.env`, rode `npm run admin:create` e faça login. O painel fica em `/admin`.
 
+O `npm run db:seed` cria só o que falta. Em um banco da versão antiga, ele também retira os produtos inventados, os banners deles e o cupom INAUGURA20.
+
 Para conferir o código: `npm test`, `npm run lint` e `npm run typecheck`. Os testes sobem o próprio banco em memória. Para usar outro Postgres, já migrado e que possa ser apagado, informe `TEST_DATABASE_URL`.
 
 ## Variáveis de ambiente
@@ -57,6 +59,10 @@ O webhook da Asaas aponta para `/api/webhooks/asaas`.
 
 Em produção, `npm run build` aplica as migrações e não cria dado nenhum. O seed se recusa a rodar com `NODE_ENV=production`.
 
+## Imagens
+
+As fotos e as estampas são da Alt Geek Store, do autor deste projeto, e vieram dos anúncios na Uma Penca. Em `public/products` ficam a peça recortada, a foto (`photos`) e a estampa solta (`art`), com o mesmo nome de arquivo. A borda branca faz parte do arquivo, porque o recorte do adesivo é a máscara do brilho, da dobra e da marca que fica na cartela. Espessura, sombra e reflexo são CSS.
+
 ## Limites conhecidos
 
 - A integração com a Asaas só fala com o sandbox e ainda não foi testada com uma chave de verdade.
@@ -65,5 +71,6 @@ Em produção, `npm run build` aplica as migrações e não cria dado nenhum. O 
 - O PGlite atende uma transação por vez. A disputa pela última unidade só é testada com concorrência real no CI, que usa Postgres.
 - O limite de tentativas de login por IP confia no cabeçalho `x-forwarded-for`, então precisa de um proxy que o preencha. O limite por e-mail não depende disso.
 - O catálogo mostra até 60 produtos, sem paginação.
-- As ilustrações de produto e banner são escolhidas de uma lista. Não há envio de imagem.
+- Preço e descrição não acompanham a loja oficial sozinhos. Quando mudarem lá, é preciso editar no painel.
+- As imagens de produto e banner são escolhidas de uma lista. Não há envio de imagem.
 - O reflexo holográfico segue o mouse no computador e a inclinação no Android. No iPhone fica parado, porque o iOS só libera o sensor depois de um pedido de permissão.
