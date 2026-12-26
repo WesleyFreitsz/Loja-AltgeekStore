@@ -29,7 +29,7 @@ describe("checkout", () => {
 
     const order = await prisma.order.findFirstOrThrow({ include: { items: true } });
     expect(order).toMatchObject({ subtotalCents: 179_80, discountCents: 17_98, shippingCents: 19_90, totalCents: 181_72 });
-    expect(order.items[0]).toMatchObject({ name: "Camiseta Lámen", size: "M", priceCents: 89_90, quantity: 2 });
+    expect(order.items[0]).toMatchObject({ name: "Camiseta Kitsune da Lua Rosa", size: "M", priceCents: 89_90, quantity: 2 });
     expect(order.chargeId).toBe(`sim_${order.id}`);
     expect(await stockOf(variant.id)).toBe(1);
   });

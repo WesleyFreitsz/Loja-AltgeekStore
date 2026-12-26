@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import * as adminActions from "@/actions/admin";
 import { logIn } from "@/server/auth";
 import { prisma } from "@/server/db";
+import { findProduct } from "@/server/products";
 import { createCustomer, createVariant, NOT_FOUND, resetDatabase, stockOf } from "./fixtures";
 import { cookieJar } from "./next";
 
@@ -24,25 +25,49 @@ describe("admin", () => {
     }
   });
 
+  const productForm = (fields: Record<string, string> = {}) => {
+    const form = new FormData();
+    const defaults = {
+      name: "Camiseta Kitsune da Lua Rosa",
+      description: "Nova",
+      details: "",
+      price: "95,60",
+      category: "TSHIRT",
+      image: "/products/camiseta-kitsune-da-lua-rosa.webp",
+      storeUrl: "",
+    };
+    for (const [name, value] of Object.entries({ ...defaults, ...fields })) form.set(name, value);
+    return form;
+  };
+
   it("salvar produto soma a diferença do estoque e não apaga venda feita durante a edição", async () => {
     cookieJar.set("session", (await createCustomer("ADMIN")).token);
     const variant = await createVariant(10);
     await prisma.variant.update({ where: { id: variant.id }, data: { stock: { decrement: 1 } } });
-    const form = new FormData();
-    const fields = {
-      name: "Camiseta Lámen",
-      description: "Nova",
-      details: "Algodão",
-      price: "99,90",
-      category: "TSHIRT",
-      image: "/products/camiseta-lamen.svg",
-      "stock-M": "15",
-      "previous-M": "10",
-    };
-    for (const [name, value] of Object.entries(fields)) form.set(name, value);
+    const form = productForm({ "stock-M": "15", "previous-M": "10" });
     expect(await adminActions.saveProductAction(variant.productId, {}, form)).toEqual({ success: "Produto salvo." });
     expect(await stockOf(variant.id)).toBe(14);
-    expect(await prisma.product.findFirst()).toMatchObject({ priceCents: 99_90, active: false });
+    expect(await prisma.product.findFirst()).toMatchObject({ priceCents: 95_60, active: false });
+  });
+
+  it("só aceita anúncio da loja oficial", async () => {
+    cookieJar.set("session", (await createCustomer("ADMIN")).token);
+    const { productId, slug } = await createVariant(1);
+    const save = (storeUrl: string) => adminActions.saveProductAction(productId, {}, productForm({ storeUrl, active: "on" }));
+    const fakes = [
+      "https://umapenca.com/outraloja/camiseta-1.html",
+      "https://umapenca.com/altgeekstore/../outraloja/",
+      "https://umapenca.com@golpe.com/altgeekstore/",
+      "https://umapenca.com.golpe.com/altgeekstore/",
+      "http://umapenca.com/altgeekstore/",
+      "javascript:alert(1)//https://umapenca.com/altgeekstore/",
+    ];
+    for (const fake of fakes) expect((await save(fake)).fields?.storeUrl?.[0]).toContain("Use um endereço que comece com");
+    expect(await prisma.product.findFirst()).toMatchObject({ storeUrl: null });
+
+    const listing = "https://umapenca.com/altgeekstore/camiseta/kitsune-da-lua-rosa-frente-e-costas-484209.html";
+    expect(await save(listing)).toEqual({ success: "Produto salvo." });
+    expect(await findProduct(slug)).toMatchObject({ storeUrl: listing });
   });
 });
 

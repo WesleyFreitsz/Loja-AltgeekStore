@@ -19,7 +19,7 @@ function BannerForm({ banner }: { banner?: Banner }) {
       <Field name="title" label="Título" defaultValue={banner?.title} required maxLength={40} />
       <Field name="subtitle" label="Texto" defaultValue={banner?.subtitle} required maxLength={120} />
       <Field name="link" label="Endereço na loja" defaultValue={banner?.link ?? "/catalogo"} required />
-      <Select name="image" label="Ilustração" defaultValue={banner?.image}>
+      <Select name="image" label="Imagem" defaultValue={banner?.image}>
         {BANNER_ART.map(({ src, label }) => (
           <option key={src} value={src}>
             {label}

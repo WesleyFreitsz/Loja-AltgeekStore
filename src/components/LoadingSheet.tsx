@@ -1,10 +1,10 @@
 import type { CSSProperties } from "react";
 
 const MARKS = [
-  ["tile-big", "moletom-robo"],
-  ["tile-small", "camiseta-coracao"],
-  ["tile-small", "bone-estrela"],
-  ["tile-wide", "ecobag-espada"],
+  ["tile-big", "camiseta-kitsune-da-lua-rosa"],
+  ["tile-small", "camiseta-boo"],
+  ["tile-small", "camiseta-ceifadora-da-lua-rosa"],
+  ["tile-wide", "caneca-funcionando-por-obrigacao"],
 ];
 
 export default function LoadingSheet() {
@@ -20,7 +20,7 @@ export default function LoadingSheet() {
             <div key={art} className={`tile ${tile}`}>
               <div className="tile-link">
                 <span className="sticker-area">
-                  <span className="sticker" style={{ "--art": `url("/products/${art}.svg")` } as CSSProperties}>
+                  <span className="sticker" style={{ "--art": `url("/products/${art}.webp")` } as CSSProperties}>
                     <span className="sticker-mark" />
                   </span>
                 </span>

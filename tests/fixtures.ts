@@ -22,12 +22,12 @@ export async function createVariant(stock: number, priceCents = 89_90) {
   const product = await prisma.product.create({
     data: {
       slug,
-      name: "Camiseta Lámen",
+      name: "Camiseta Kitsune da Lua Rosa",
       description: "Teste",
-      searchText: "camiseta lamen",
+      searchText: "camiseta kitsune da lua rosa",
       priceCents,
       category: "TSHIRT",
-      image: "/products/camiseta-lamen.svg",
+      image: "/products/camiseta-kitsune-da-lua-rosa.webp",
       variants: { create: { size: "M", stock } },
     },
     include: { variants: true },
