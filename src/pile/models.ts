@@ -16,6 +16,7 @@ export interface Piece {
   turn: [x: number, y: number, z: number];
 }
 
+export const GLAZE = "#fbf8fd";
 export const SHEET = { width: 6.6, depth: 4.6, thickness: 0.05 };
 
 const vinyl = (color: string, roughness = 0.34) =>
@@ -76,10 +77,9 @@ export function sheetModel(map: THREE.Texture) {
 
 function mug(map: THREE.Texture) {
   const group = new THREE.Group();
-  const glaze = vinyl("#ffe680", 0.22);
+  const glaze = vinyl(GLAZE, 0.22);
   const profile = [[0, 0], [0.4, 0], [0.47, 0.025], [0.5, 0.09], [0.5, 1.14], [0.49, 1.17], [0.465, 1.18], [0.445, 1.16], [0.44, 0.98], [0, 0.97]];
   group.add(part(new THREE.LatheGeometry(profile.map(([x, y]) => new THREE.Vector2(x, y)), 64), glaze));
-  group.add(part(new THREE.CylinderGeometry(0.502, 0.502, 0.1, 64, 1, true), vinyl("#fffdf8", 0.25), [0, 1.08, 0]));
   const coffee = part(new THREE.CircleGeometry(0.442, 48), vinyl("#5a2a24", 0.12), [0, 0.985, 0]);
   coffee.rotation.x = -Math.PI / 2;
   group.add(coffee);
@@ -91,52 +91,18 @@ function mug(map: THREE.Texture) {
   return group;
 }
 
-function cap() {
+function moon() {
+  const [outer, bite, tip] = [0.8, 0.36, THREE.MathUtils.degToRad(50)];
+  const [tipX, tipY] = [Math.cos(tip) * outer - bite, Math.sin(tip) * outer];
+  const lean = Math.atan2(tipY, tipX);
+  const crescent = new THREE.Shape();
+  crescent.absarc(0, 0, outer, tip, Math.PI * 2 - tip);
+  crescent.absarc(bite, 0, Math.hypot(tipX, tipY), -lean, lean, true);
+  const geometry = new THREE.ExtrudeGeometry(crescent, { depth: 0.09, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, bevelSegments: 6, curveSegments: 48 });
+  geometry.translate(0, 0, 0.05);
+  geometry.rotateX(-Math.PI / 2);
   const group = new THREE.Group();
-  const cloth = new THREE.MeshPhysicalMaterial({ color: "#7440c8", roughness: 0.72, sheen: 0.6, sheenRoughness: 0.5, sheenColor: new THREE.Color("#c9a8ff"), side: THREE.DoubleSide });
-  const seam = new THREE.MeshStandardMaterial({ color: "#532a99", roughness: 0.8 });
-  const [across, tall, along] = [0.78, 0.66, 0.86];
-  const crown = part(new THREE.SphereGeometry(1, 56, 28, 0, Math.PI * 2, 0, Math.PI / 2), cloth);
-  crown.scale.set(across, tall, along);
-  group.add(crown);
-  for (let panel = 0; panel < 3; panel++) {
-    const arc = part(new THREE.TorusGeometry(1.004, 0.011, 6, 48, Math.PI), seam);
-    arc.rotation.y = (panel * Math.PI) / 3 + Math.PI / 6;
-    const stretched = new THREE.Group();
-    stretched.scale.set(across, tall, along);
-    stretched.add(arc);
-    group.add(stretched);
-  }
-  group.add(part(new THREE.SphereGeometry(0.055, 18, 12), vinyl("#ffd23f"), [0, tall + 0.015, 0]));
-
-  const [columns, rows] = [36, 8];
-  const brim = new THREE.PlaneGeometry(1, 1, columns, rows);
-  const position = brim.attributes.position;
-  for (let row = 0; row <= rows; row++) {
-    for (let column = 0; column <= columns; column++) {
-      const angle = (column / columns - 0.5) * Math.PI * 0.86;
-      const reach = (row / rows) * 0.66 * Math.cos(angle * 1.04) ** 0.7;
-      const x = Math.sin(angle) * (across + reach * 0.28);
-      position.setXYZ(row * (columns + 1) + column, x, 0.05 - reach * 0.06 - x * x * 0.1, Math.cos(angle) * along + reach);
-    }
-  }
-  brim.computeVertexNormals();
-  group.add(part(brim, new THREE.MeshPhysicalMaterial({ color: "#ff80bf", roughness: 0.6, sheen: 0.5, side: THREE.DoubleSide })));
-
-  const star = new THREE.Shape(
-    Array.from({ length: 10 }, (_, index) => {
-      const angle = Math.PI / 2 + (index * Math.PI) / 5;
-      const radius = index % 2 ? 0.085 : 0.19;
-      return new THREE.Vector2(Math.cos(angle) * radius, Math.sin(angle) * radius);
-    }),
-  );
-  const badge = part(
-    new THREE.ExtrudeGeometry(star, { depth: 0.015, bevelEnabled: true, bevelSize: 0.018, bevelThickness: 0.014, bevelSegments: 3 }),
-    vinyl("#ffd23f"),
-    [0, 0.34, 0.74],
-  );
-  badge.rotation.x = -0.62;
-  group.add(badge);
+  group.add(part(geometry, new THREE.MeshPhysicalMaterial({ color: "#d9a136", metalness: 1, roughness: 0.3 })));
   return group;
 }
 
@@ -145,7 +111,7 @@ function die(number: PileTextures["number"]) {
   const radius = 0.46;
   const solid = new THREE.IcosahedronGeometry(radius, 0);
   const corners = solid.attributes.position;
-  const resin = vinyl("#9d7bf0", 0.18);
+  const resin = vinyl("#7d1238", 0.18);
   resin.flatShading = true;
   const body = new THREE.Group();
   body.add(part(solid, resin));
@@ -169,7 +135,7 @@ function die(number: PileTextures["number"]) {
   });
 
   const rods = new THREE.EdgesGeometry(solid).attributes.position;
-  const edges = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.012, 0.012, 1, 8), vinyl("#c9b5ff", 0.2), rods.count / 2);
+  const edges = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.012, 0.012, 1, 8), vinyl("#e0ab3a", 0.2), rods.count / 2);
   const rod = new THREE.Object3D();
   for (let index = 0; index < edges.count; index++) {
     a.fromBufferAttribute(rods, index * 2);
@@ -188,7 +154,7 @@ function die(number: PileTextures["number"]) {
 }
 
 const HEART = ["..XX...XX..", ".XoXX.XXXx.", "XooXXXXXXXx", "XoXXXXXXXXx", "XXXXXXXXXXx", ".XXXXXXXXx.", "..XXXXXXx..", "...XXXXx...", "....XXx....", ".....x....."];
-const HEART_COLOR: Record<string, string> = { X: "#ff5c93", o: "#fff4f9", x: "#d63676" };
+const HEART_COLOR: Record<string, string> = { X: "#ff3d8b", o: "#fff4f9", x: "#b0145a" };
 
 function heart() {
   const pixel = 0.085;
@@ -229,7 +195,7 @@ export function buildPieces(outlines: Point[][], textures: PileTextures): Piece[
   const solid = (object: THREE.Object3D, layer: number, at: Piece["at"], turn: number): Piece => ({ object, kind: "solid", layer, at, turn: [0, turn, 0] });
   return [
     ...stickers,
-    solid(cap(), 6, [-2.7, 0.1, -1.15], -0.42),
+    solid(moon(), 6, [-2.75, 0.09, -1.25], 0.5),
     solid(mug(textures.mug), 6, [2.75, 0.07, -1.5], -0.5),
     solid(die(textures.number), 7, [3.05, 0.2, 1.5], 0.3),
     solid(heart(), 7, [-3, 0.16, 1.35], 0.42),

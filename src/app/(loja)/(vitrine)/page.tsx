@@ -4,6 +4,7 @@ import type { CSSProperties } from "react";
 import { HeroPile } from "@/components/HeroPile";
 import { ProductSheet } from "@/components/ProductSheet";
 import type { Banner } from "@/generated/prisma/client";
+import { printOf } from "@/lib/artwork";
 import { TONES } from "@/lib/catalog";
 import { prisma } from "@/server/db";
 import { listProducts } from "@/server/products";
@@ -19,7 +20,7 @@ function BannerCoupon({ banner }: { banner: Banner }) {
           <span className="sr-only">: {banner.title}</span>
         </Link>
       </div>
-      <Image src={banner.image} alt="" width={330} height={220} className="die-cut h-auto w-full rotate-3" />
+      <Image src={banner.image} alt="" width={330} height={330} className="die-cut h-auto w-full rotate-3" />
     </section>
   );
 }
@@ -30,11 +31,14 @@ export default async function HomePage() {
     listProducts({}, 8),
   ]);
   const [hero, ...coupons] = banners;
+  const pieces = [...new Set(products.map(({ image }) => image))];
+  const prints = pieces.flatMap((image) => printOf(image) ?? []);
+  const pile = [...pieces.slice(0, 3), ...prints].filter((image) => image !== hero?.image);
   return (
     <>
       {hero ? (
-        <HeroPile art={hero.image} products={[...new Set(products.map(({ image }) => image))]} tone={TONES[hero.tone].paper}>
-          <h1 className="title-cut text-3xl">{hero.title}</h1>
+        <HeroPile art={hero.image} images={pile} tone={TONES[hero.tone].paper}>
+          <h1 className="title-cut text-3xl lg:text-[min(5.8vw,5rem)]">{hero.title}</h1>
           <p className="mt-6 max-w-[34ch] text-lg">{hero.subtitle}</p>
           <Link href={hero.link} className="btn mt-7">
             Ver os produtos

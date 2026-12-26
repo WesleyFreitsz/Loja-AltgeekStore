@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { buildPieces, SHEET, sheetModel, STICKER_COUNT } from "./models";
+import { buildPieces, GLAZE, SHEET, sheetModel, STICKER_COUNT } from "./models";
 import { dropPose, hopHeight } from "./motion";
 import { traceOutline, type Point } from "./outline";
 
@@ -13,7 +13,7 @@ const PIECE_DELAY = 0.09;
 const SLOW_FRAME_MS = 22;
 const MIN_SHARPNESS = 0.5;
 const MAX_PIXEL_RATIO = 1.75;
-const MUG = "/products/caneca-pocao.svg";
+const MUG = "/products/art/caneca-funcionando-por-obrigacao.webp";
 const VIEW = new THREE.Vector3(0, Math.sin(THREE.MathUtils.degToRad(50)), Math.cos(THREE.MathUtils.degToRad(50)));
 const TARGET = new THREE.Vector3(0, 0.2, 0.05);
 const REACH = { x: 3.8, top: 1.2, z: 2.45 };
@@ -74,7 +74,7 @@ function artTexture(image: HTMLImageElement) {
 function numberTexture(value: string) {
   return texture(
     paint(128, 128, (pen) => {
-      pen.fillStyle = "#ffffff";
+      pen.fillStyle = "#ffe9b0";
       pen.font = '60px "Dela Gothic One", sans-serif';
       pen.textAlign = "center";
       pen.textBaseline = "middle";
@@ -84,8 +84,13 @@ function numberTexture(value: string) {
 }
 
 function mugTexture(image: HTMLImageElement) {
-  const { naturalWidth: width, naturalHeight: height } = image;
-  return texture(paint(389, 471, (pen) => pen.drawImage(image, width * 0.24, height * 0.36, width * 0.38, height * 0.46, 0, 0, 389, 471)));
+  return texture(
+    paint(389, 471, (pen) => {
+      pen.fillStyle = GLAZE;
+      pen.fillRect(0, 0, 389, 471);
+      pen.drawImage(image, -25, 16, 440, 440);
+    }),
+  );
 }
 
 const MARKS: [x: number, y: number, size: number][] = [
@@ -109,7 +114,7 @@ function sheetTexture(outlines: Point[][]) {
       pen.fillRect(0, 0, width, height);
       pen.fillStyle = "#6a1fb0";
       pen.fillRect(0, 0, width, 148);
-      pen.fillStyle = "#ffa3d0";
+      pen.fillStyle = "#e0ab3a";
       pen.fillRect(0, 148, width, 8);
       pen.font = '80px "Dela Gothic One", sans-serif';
       pen.textAlign = "center";

@@ -15,17 +15,17 @@ const STILL_PLACES: [size: number, left: number, top: number, turn: number][] = 
 
 interface HeroPileProps {
   art: string;
-  products: string[];
+  images: string[];
   tone: string;
   children: ReactNode;
 }
 
-export function HeroPile({ art, products, tone, children }: HeroPileProps) {
+export function HeroPile({ art, images, tone, children }: HeroPileProps) {
   const host = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const pile = useRef<Pile | null>(null);
-  const sources = [art, ...products].join("|");
+  const sources = [art, ...images].join("|");
 
   useEffect(() => {
     const [section, place, surface] = [host.current, stage.current, canvas.current];
@@ -81,7 +81,7 @@ export function HeroPile({ art, products, tone, children }: HeroPileProps) {
         <div ref={stage} className="hero-stage" aria-hidden="true">
           <div className="hero-still">
             <div className="sheet" />
-            {products.slice(0, STILL_PLACES.length).map((src, index) => {
+            {images.slice(0, STILL_PLACES.length).map((src, index) => {
               const [size, left, top, turn] = STILL_PLACES[index];
               return (
                 <Image
@@ -95,7 +95,7 @@ export function HeroPile({ art, products, tone, children }: HeroPileProps) {
                 />
               );
             })}
-            <Image src={art} alt="" width={420} height={280} className="die-cut" style={{ width: "52%", left: "24%", top: "26%", rotate: "3deg" }} />
+            <Image src={art} alt="" width={420} height={420} className="die-cut" style={{ width: "52%", left: "24%", top: "26%", rotate: "3deg" }} />
           </div>
         </div>
       </div>
