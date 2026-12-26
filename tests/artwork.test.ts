@@ -8,6 +8,6 @@ it("toda imagem que o painel oferece existe, e cada peça tem a foto dela", () =
 });
 
 it("peça sem estampa solta não inventa endereço", () => {
-  expect(printOf("/products/camiseta-boo.webp")).toBe("/products/art/camiseta-boo.webp");
+  expect(printOf("/products/camiseta-boo.webp")?.src).toBe("/products/art/camiseta-boo.webp");
   expect(printOf("/products/caneca-gato-da-meia-noite.webp")).toBeUndefined();
 });

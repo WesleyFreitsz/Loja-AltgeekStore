@@ -23,10 +23,10 @@ const PIECES = [
 ];
 
 const PRINTS = [
-  ["camiseta-kitsune-da-lua-rosa", "Máscara de kitsune"],
+  ["camiseta-kitsune-da-lua-rosa", "Máscara de kitsune, no peito"],
   ["ecobag-mariposa-do-eclipse", "Mariposa"],
-  ["camiseta-mariposa-do-eclipse", "Eclipse"],
-  ["camiseta-gato-da-meia-noite", "Lua crescente"],
+  ["camiseta-mariposa-do-eclipse", "Eclipse, no peito"],
+  ["camiseta-gato-da-meia-noite", "Lua crescente, no peito"],
   ["moletom-arcada-da-neblina", "Arcada gótica"],
   ["camiseta-coven-club", "Coven Club"],
   ["camiseta-boo", "Fantasmas Boo!"],
@@ -46,7 +46,7 @@ export function photoOf(image: string): string {
   return image.replace("/products/", "/products/photos/");
 }
 
-export function printOf(image: string): string | undefined {
+export function printOf(image: string): Artwork | undefined {
   const src = image.replace("/products/", "/products/art/");
-  return PRINT_ART.find((print) => print.src === src)?.src;
+  return PRINT_ART.find((print) => print.src === src);
 }

@@ -24,7 +24,7 @@ function ProductTile({ product, size, tilt, inBag }: ProductTileProps) {
     <li className={`tile tile-${size}`}>
       <Link href={`/produto/${product.slug}`} className="tile-link peels">
         <span className="relative block min-h-0">
-          <Sticker src={product.image} alt="" tilt={tilt} holographic={holographic} peeled={soldOut || inBag} print={printOf(product.image)} />
+          <Sticker src={product.image} alt="" tilt={tilt} holographic={holographic} peeled={soldOut || inBag} print={printOf(product.image)?.src} />
           {(soldOut || inBag) && (
             <span className="mark-note">
               <strong className={`vinyl ${soldOut ? "" : "[--face:var(--color-hoodie)]"}`}>{soldOut ? "Esgotado" : "Já na sacola"}</strong>

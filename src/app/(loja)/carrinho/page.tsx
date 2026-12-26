@@ -82,7 +82,7 @@ export default async function CartPage() {
   }
 
   const missingForFreeShipping = FREE_SHIPPING_FROM_CENTS - totals.subtotalCents;
-  const contents = lines.flatMap(({ image, quantity }) => Array<string>(quantity).fill(printOf(image) ?? image));
+  const contents = lines.flatMap(({ image, quantity }) => Array<string>(quantity).fill(printOf(image)?.src ?? image));
   return (
     <div className="shell pt-9">
       <h1 className="title-cut text-2xl">Sacola</h1>

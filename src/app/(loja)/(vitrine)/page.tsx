@@ -32,7 +32,7 @@ export default async function HomePage() {
   ]);
   const [hero, ...coupons] = banners;
   const pieces = [...new Set(products.map(({ image }) => image))];
-  const prints = pieces.flatMap((image) => printOf(image) ?? []);
+  const prints = pieces.flatMap((image) => printOf(image)?.src ?? []);
   const pile = [...pieces.slice(0, 3), ...prints].filter((image) => image !== hero?.image);
   return (
     <>
