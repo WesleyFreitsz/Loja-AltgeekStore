@@ -15,7 +15,7 @@ const day = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Sao_Paulo" });
 function CouponForm({ coupon }: { coupon?: Coupon }) {
   const value = coupon && (coupon.type === "PERCENT" ? coupon.value : centsToInput(coupon.value));
   return (
-    <ActionForm key={coupon?.id ?? "novo"} action={saveCouponAction.bind(null, coupon?.id ?? null)} className="mt-4 grid gap-4">
+    <ActionForm key={coupon?.id ?? "novo"} action={saveCouponAction.bind(null, coupon?.id ?? null)} className="card mt-4 grid gap-4 p-5">
       <Field name="code" label="Código" defaultValue={coupon?.code} required maxLength={20} />
       <Select name="type" label="Tipo de desconto" defaultValue={coupon?.type}>
         <option value="PERCENT">Porcentagem</option>
@@ -49,7 +49,7 @@ export default async function AdminCouponsPage({ searchParams }: PageProps<"/adm
           {coupons.map((coupon) => (
             <tr key={coupon.id}>
               <td>
-                <Link href={`/admin/cupons?id=${coupon.id}`} className="link">
+                <Link href={`/admin/cupons?id=${coupon.id}`} className="btn btn-quiet btn-row">
                   {coupon.code}
                 </Link>
               </td>
@@ -65,7 +65,7 @@ export default async function AdminCouponsPage({ searchParams }: PageProps<"/adm
         <h2 className="text-lg">{editing ? `Editar ${editing.code}` : "Novo cupom"}</h2>
         <CouponForm coupon={editing} />
         {editing && (
-          <Link href="/admin/cupons" className="link mt-3 inline-flex min-h-11 items-center">
+          <Link href="/admin/cupons" className="btn btn-quiet btn-small mt-5">
             Criar outro cupom
           </Link>
         )}

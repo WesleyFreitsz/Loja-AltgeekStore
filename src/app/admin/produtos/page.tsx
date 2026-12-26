@@ -27,7 +27,7 @@ export default async function AdminProductsPage() {
               <Image src={product.image} alt="" width={40} height={40} />
             </td>
             <td>
-              <Link href={`/admin/produtos/${product.id}`} className="link">
+              <Link href={`/admin/produtos/${product.id}`} className="btn btn-quiet btn-row">
                 {product.name}
               </Link>
             </td>

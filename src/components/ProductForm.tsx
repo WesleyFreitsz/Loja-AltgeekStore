@@ -10,7 +10,7 @@ type Product = Prisma.ProductGetPayload<{ include: { variants: true } }>;
 export function ProductForm({ product }: { product?: Product }) {
   const stockOf = (size: string) => product?.variants.find((variant) => variant.size === size)?.stock ?? "";
   return (
-    <ActionForm action={saveProductAction.bind(null, product?.id ?? null)} className="mt-4 grid max-w-4xl gap-4 sm:grid-cols-6">
+    <ActionForm action={saveProductAction.bind(null, product?.id ?? null)} className="card mt-5 grid max-w-4xl gap-4 p-5 sm:grid-cols-6">
       <Field name="name" label="Nome" defaultValue={product?.name} required maxLength={60} className="sm:col-span-4" />
       <Field
         name="price"

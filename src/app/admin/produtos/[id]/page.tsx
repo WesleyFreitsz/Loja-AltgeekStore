@@ -16,7 +16,7 @@ export default async function EditProductPage({ params }: PageProps<"/admin/prod
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-xl">{product.name}</h1>
         {product.active && (
-          <Link href={`/produto/${product.slug}`} className="link">
+          <Link href={`/produto/${product.slug}`} className="btn btn-quiet btn-small">
             Ver na loja
           </Link>
         )}

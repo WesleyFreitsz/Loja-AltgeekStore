@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: "Banners" };
 
 function BannerForm({ banner }: { banner?: Banner }) {
   return (
-    <ActionForm key={banner?.id ?? "novo"} action={saveBannerAction.bind(null, banner?.id ?? null)} className="mt-4 grid gap-4">
+    <ActionForm key={banner?.id ?? "novo"} action={saveBannerAction.bind(null, banner?.id ?? null)} className="card mt-4 grid gap-4 p-5">
       <Field name="title" label="Título" defaultValue={banner?.title} required maxLength={40} />
       <Field name="subtitle" label="Texto" defaultValue={banner?.subtitle} required maxLength={120} />
       <Field name="link" label="Endereço na loja" defaultValue={banner?.link ?? "/catalogo"} required />
@@ -57,7 +57,7 @@ export default async function AdminBannersPage({ searchParams }: PageProps<"/adm
                 <Image src={banner.image} alt="" width={72} height={48} className="h-12 w-18 object-contain" />
               </td>
               <td>
-                <Link href={`/admin/banners?id=${banner.id}`} className="link">
+                <Link href={`/admin/banners?id=${banner.id}`} className="btn btn-quiet btn-row">
                   {banner.title}
                 </Link>
               </td>
@@ -71,7 +71,7 @@ export default async function AdminBannersPage({ searchParams }: PageProps<"/adm
         <h2 className="text-lg">{editing ? "Editar banner" : "Novo banner"}</h2>
         <BannerForm banner={editing} />
         {editing && (
-          <Link href="/admin/banners" className="link mt-3 inline-flex min-h-11 items-center">
+          <Link href="/admin/banners" className="btn btn-quiet btn-small mt-5">
             Criar outro banner
           </Link>
         )}

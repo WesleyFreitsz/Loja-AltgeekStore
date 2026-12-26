@@ -8,14 +8,14 @@ interface AdminTableProps {
 }
 
 export function AdminTable({ label, columns, empty, children }: AdminTableProps) {
-  if (children.length === 0) return <p className="mt-4">{empty}</p>;
+  if (children.length === 0) return <p className="press-mark mt-4 px-5 py-8 text-center">{empty}</p>;
   return (
-    <div className="mt-4 overflow-x-auto" role="region" aria-label={label} tabIndex={0}>
+    <div className="card mt-4 overflow-x-auto" role="region" aria-label={label} tabIndex={0}>
       <table className="table">
         <thead>
           <tr>
             {columns.map((column) => (
-              <th key={column} scope="col">
+              <th key={column} scope="col" className={column === "Total" || column === "Soma" || column === "Preço" ? "number" : undefined}>
                 {column}
               </th>
             ))}

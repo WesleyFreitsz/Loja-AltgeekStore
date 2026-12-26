@@ -23,13 +23,13 @@ export default async function AdminOrdersPage({ searchParams }: PageProps<"/admi
   return (
     <>
       <h1 className="text-xl">Pedidos</h1>
-      <nav aria-label="Situação" className="mt-3 flex flex-wrap gap-x-4 text-sm">
+      <nav aria-label="Situação" className="mt-4 mb-6 flex flex-wrap gap-3">
         {[undefined, ...ORDER_STATUSES].map((option) => (
           <Link
             key={option ?? "todos"}
             href={option ? `/admin?situacao=${option}` : "/admin"}
             aria-current={option === status ? "page" : undefined}
-            className="inline-flex min-h-11 items-center aria-[current]:font-bold aria-[current]:underline"
+            className="btn btn-quiet btn-small"
           >
             {option ? STATUS_LABEL[option] : "Todos"}
           </Link>
@@ -39,7 +39,7 @@ export default async function AdminOrdersPage({ searchParams }: PageProps<"/admi
         {orders.map((order) => (
           <tr key={order.id}>
             <td>
-              <Link href={`/admin/pedidos/${order.id}`} className="link">
+              <Link href={`/admin/pedidos/${order.id}`} className="btn btn-quiet btn-row">
                 {order.number}
               </Link>
             </td>

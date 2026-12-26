@@ -29,7 +29,7 @@ export default async function AdminOrderPage({ params }: PageProps<"/admin/pedid
       <div className="flex flex-wrap items-center gap-4">
         <h1 className="text-xl">Pedido {order.number}</h1>
         <StatusBadge status={order.status} />
-        <span className="text-sm">{formatDateTime(order.createdAt)}</span>
+        <span className="text-sm text-muted">{formatDateTime(order.createdAt)}</span>
       </div>
       {step && (
         <ActionForm key={step.to} action={advanceOrderAction.bind(null, order.id, step.to)} className="mt-4 grid justify-start gap-2">
@@ -44,7 +44,7 @@ export default async function AdminOrderPage({ params }: PageProps<"/admin/pedid
               <tr key={item.id}>
                 <td>{item.name}</td>
                 <td>{item.size}</td>
-                <td>{formatCents(item.priceCents)}</td>
+                <td className="number">{formatCents(item.priceCents)}</td>
                 <td>{item.quantity}</td>
                 <td className="number">{formatCents(item.priceCents * item.quantity)}</td>
               </tr>
@@ -61,7 +61,7 @@ export default async function AdminOrderPage({ params }: PageProps<"/admin/pedid
             ))}
           </AdminTable>
         </div>
-        <div className="grid h-fit gap-6 text-sm">
+        <div className="card grid h-fit gap-6 p-5 text-sm">
           <Totals {...order} />
           <address className="not-italic">
             <strong>{order.recipient}</strong>
