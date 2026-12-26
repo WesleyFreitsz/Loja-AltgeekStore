@@ -1,4 +1,6 @@
 import "@fontsource/dela-gothic-one/latin-400.css";
+import "@fontsource/m-plus-1-code/latin-400.css";
+import "@fontsource/m-plus-1-code/latin-700.css";
 import "@fontsource/zen-kaku-gothic-new/latin-400.css";
 import "@fontsource/zen-kaku-gothic-new/latin-700.css";
 import "./globals.css";
