@@ -1,10 +1,13 @@
 export default function LoadingLines() {
   return (
-    <div className="shell grid gap-4 py-10" role="status">
+    <div className="shell py-10" role="status">
       <span className="sr-only">Carregando</span>
-      {["h-14 w-2/3", "h-20", "h-20", "h-20"].map((size, index) => (
-        <div key={index} aria-hidden="true" className={`rounded-md border-2 border-line bg-white ${size}`} />
-      ))}
+      <div aria-hidden="true" className="press-mark waiting h-14 w-2/3 max-w-md" />
+      <div aria-hidden="true" className="card waiting mt-8 grid gap-5 p-5">
+        {["w-full", "w-11/12", "w-full", "w-3/4"].map((width, index) => (
+          <div key={index} className={`press-mark h-16 ${width}`} />
+        ))}
+      </div>
     </div>
   );
 }

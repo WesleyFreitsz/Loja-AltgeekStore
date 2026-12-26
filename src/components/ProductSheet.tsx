@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { CATEGORIES, sheetLayout, type TileSize } from "@/lib/catalog";
+import { sheetLayout, type TileSize } from "@/lib/catalog";
+import { readCart } from "@/server/cart";
 import type { ProductCard } from "@/server/products";
 import { LinkPending } from "./LinkPending";
 import { PriceTag } from "./PriceTag";
@@ -8,55 +9,61 @@ import { Sticker } from "./Sticker";
 
 const TILTS = [-5, 4, -3, 6, 3, -6, 5];
 
-const NAME_SIZE: Record<TileSize, string> = {
-  big: "text-lg font-bold lg:text-xl",
-  wide: "text-base font-bold lg:text-lg",
-  strip: "text-lg font-bold lg:text-xl",
-  small: "text-sm font-bold lg:text-base",
-};
+interface ProductTileProps {
+  product: ProductCard;
+  size: TileSize;
+  tilt: number;
+  inBag: boolean;
+}
 
-const PRICE_SIZE: Record<TileSize, string> = {
-  big: "text-xl lg:text-2xl",
-  wide: "text-xl",
-  strip: "text-xl lg:text-2xl",
-  small: "text-lg lg:text-xl",
-};
-
-function ProductTile({ product, size, tilt }: { product: ProductCard; size: TileSize; tilt: number }) {
+function ProductTile({ product, size, tilt, inBag }: ProductTileProps) {
   const soldOut = product.variants.length === 0;
+  const holographic = size === "big" || size === "strip";
   return (
-    <li className={`tile tile-${size} ${CATEGORIES[product.category].tile}`}>
+    <li className={`tile tile-${size}`}>
       <Link href={`/produto/${product.slug}`} className="tile-link peels">
-        <Sticker src={product.image} alt="" tilt={tilt} />
-        <span className="flex flex-wrap items-end justify-between gap-x-3 gap-y-1.5">
-          <span className={`leading-tight ${NAME_SIZE[size]}`}>
+        <span className="relative block min-h-0">
+          <Sticker src={product.image} alt="" tilt={tilt} holographic={holographic} peeled={soldOut || inBag} />
+          {(soldOut || inBag) && (
+            <span className="mark-note">
+              <strong className={`vinyl ${soldOut ? "" : "[--face:var(--color-hoodie)]"}`}>{soldOut ? "Esgotado" : "Já na sacola"}</strong>
+            </span>
+          )}
+        </span>
+        <span className="tile-label">
+          <span className="tile-name">
             {product.name}
             <LinkPending />
           </span>
-          {soldOut ? (
-            <strong className="rounded-sm border-2 border-ink px-2 py-1 text-sm">Esgotado</strong>
-          ) : (
-            <PriceTag cents={product.priceCents} className={PRICE_SIZE[size]} />
-          )}
+          <PriceTag cents={product.priceCents} />
         </span>
       </Link>
     </li>
   );
 }
 
-export function ProductSheet({ products, title }: { products: ProductCard[]; title?: ReactNode }) {
+export async function ProductSheet({ products, title }: { products: ProductCard[]; title?: ReactNode }) {
   const layout = sheetLayout(products.length);
+  const { lines } = await readCart();
+  const bagged = new Set(lines.map((line) => line.variantId));
   return (
     <div className="sheet">
-      <div className="flex items-center justify-between gap-4 px-2 pt-1 pb-3">
+      <div className="sheet-head">
         <div>{title}</div>
-        <span aria-hidden="true" className="h-4 w-16 shrink-0 rounded-[1rem] border-2 border-ink bg-paper" />
+        <span aria-hidden="true" className="hang-hole" />
       </div>
       <ul className="sheet-grid">
         {products.map((product, index) => (
-          <ProductTile key={product.id} product={product} size={layout[index]} tilt={TILTS[index % TILTS.length]} />
+          <ProductTile
+            key={product.id}
+            product={product}
+            size={layout[index]}
+            tilt={TILTS[index % TILTS.length]}
+            inBag={product.variants.some(({ id }) => bagged.has(id))}
+          />
         ))}
       </ul>
+      <div aria-hidden="true" className="ink-bar" />
     </div>
   );
 }

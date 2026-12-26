@@ -1,48 +1,26 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
+import { HeroPile } from "@/components/HeroPile";
 import { ProductSheet } from "@/components/ProductSheet";
 import type { Banner } from "@/generated/prisma/client";
 import { TONES } from "@/lib/catalog";
 import { prisma } from "@/server/db";
 import { listProducts } from "@/server/products";
 
-function Hero({ banner }: { banner: Banner }) {
+function BannerCoupon({ banner }: { banner: Banner }) {
   return (
-    <section className={`overflow-clip ${TONES[banner.tone].tile}`}>
-      <div className="shell grid items-center gap-6 py-10 lg:grid-cols-[5fr_6fr] lg:py-14">
-        <div>
-          <h1 className="text-3xl">{banner.title}</h1>
-          <p className="mt-5 max-w-[34ch] text-lg">{banner.subtitle}</p>
-          <Link href={banner.link} className="btn mt-7">
-            Ver os produtos
-          </Link>
-        </div>
-        <Image
-          src={banner.image}
-          alt=""
-          width={660}
-          height={420}
-          sizes="(min-width: 64rem) 640px, 100vw"
-          preload
-          className="h-auto w-full -rotate-3"
-        />
+    <section className="coupon" style={{ "--tone": TONES[banner.tone].paper } as CSSProperties}>
+      <div>
+        <h2 className="text-xl">{banner.title}</h2>
+        <p className="mt-2 max-w-[34ch]">{banner.subtitle}</p>
+        <Link href={banner.link} className="btn btn-quiet btn-small mt-5">
+          Ver os produtos
+          <span className="sr-only">: {banner.title}</span>
+        </Link>
       </div>
+      <Image src={banner.image} alt="" width={330} height={220} className="die-cut h-auto w-full rotate-3" />
     </section>
-  );
-}
-
-function BannerStrip({ banner }: { banner: Banner }) {
-  return (
-    <Link
-      href={banner.link}
-      className={`grid grid-cols-[1fr_7rem] items-center gap-4 overflow-clip border-r-5 border-dotted border-paper p-5 last:border-r-0 sm:grid-cols-[1fr_12rem] sm:p-7 ${TONES[banner.tone].tile}`}
-    >
-      <span>
-        <strong className="block font-display text-xl font-normal underline-offset-4 lg:text-2xl">{banner.title}</strong>
-        <span className="mt-2 block max-w-[36ch]">{banner.subtitle}</span>
-      </span>
-      <Image src={banner.image} alt="" width={330} height={220} className="h-auto w-full rotate-3" />
-    </Link>
   );
 }
 
@@ -51,21 +29,39 @@ export default async function HomePage() {
     prisma.banner.findMany({ where: { active: true }, orderBy: [{ position: "asc" }, { createdAt: "asc" }], take: 3 }),
     listProducts({}, 8),
   ]);
-  const [hero, ...strips] = banners;
+  const [hero, ...coupons] = banners;
   return (
     <>
-      {hero ? <Hero banner={hero} /> : <h1 className="sr-only">AltGeekStore</h1>}
-      <section className="shell py-12 lg:py-16">
+      {hero ? (
+        <HeroPile art={hero.image} products={[...new Set(products.map(({ image }) => image))]} tone={TONES[hero.tone].paper}>
+          <h1 className="title-cut text-3xl">{hero.title}</h1>
+          <p className="mt-6 max-w-[34ch] text-lg">{hero.subtitle}</p>
+          <Link href={hero.link} className="btn mt-7">
+            Ver os produtos
+          </Link>
+        </HeroPile>
+      ) : (
+        <h1 className="sr-only">AltGeekStore</h1>
+      )}
+      <section className="shell pt-12 lg:pt-16">
         {products.length > 0 ? (
           <ProductSheet products={products} title={<h2 className="text-xl">Cartela nova</h2>} />
         ) : (
-          <p>A loja ainda não tem produtos.</p>
+          <div className="sheet pt-3">
+            <p className="press-mark px-6 py-16 text-center text-lg font-bold">A loja ainda não tem produtos.</p>
+          </div>
         )}
-        <Link href="/catalogo" className="btn btn-quiet mt-6">
+        <Link href="/catalogo" className="btn btn-purple mt-10">
           Ver o catálogo inteiro
         </Link>
       </section>
-      {strips.length > 0 && <div className="grid lg:grid-cols-[4fr_3fr]">{strips.map((banner) => <BannerStrip key={banner.id} banner={banner} />)}</div>}
+      {coupons.length > 0 && (
+        <div className="shell mt-16 grid gap-8 lg:grid-cols-[4fr_3fr]">
+          {coupons.map((banner) => (
+            <BannerCoupon key={banner.id} banner={banner} />
+          ))}
+        </div>
+      )}
     </>
   );
 }

@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { HoloLight } from "@/components/HoloLight";
 
 export default function StoreLayout({ children }: { children: ReactNode }) {
   return (
     <>
-      <a href="#conteudo" className="sr-only focus:not-sr-only focus:bg-white focus:p-3 focus:font-bold">
+      <a href="#conteudo" className="btn btn-quiet sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-30 focus:px-5 focus:py-3">
         Pular para o conteúdo
       </a>
       <Header />
@@ -13,6 +14,7 @@ export default function StoreLayout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer />
+      <HoloLight />
     </>
   );
 }

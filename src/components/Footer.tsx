@@ -1,22 +1,22 @@
 import Link from "next/link";
 
-const footerLink = "inline-flex min-h-11 items-center font-bold hover:text-pink";
-
 export function Footer() {
   return (
-    <footer className="mt-auto bg-ink text-sm text-white">
-      <div className="shell flex flex-wrap items-center justify-between gap-x-10 gap-y-2 py-6">
+    <footer className="footer">
+      <div className="shell flex flex-wrap items-center justify-between gap-x-10 gap-y-5 py-8">
         <p>
-          Projeto de portfólio de Wesley Freitas. Os produtos não existem.
+          <strong>Projeto de portfólio, sem fins comerciais.</strong>
+          <br />
+          Feito por Wesley Freitas. Os produtos não existem.
         </p>
-        <nav aria-label="Rodapé" className="flex flex-wrap gap-x-6">
-          <Link href="/sobre" className={footerLink}>
+        <nav aria-label="Rodapé" className="flex flex-wrap gap-4">
+          <Link href="/sobre" className="btn btn-quiet btn-small">
             Sobre a loja
           </Link>
-          <Link href="/contato" className={footerLink}>
+          <Link href="/contato" className="btn btn-quiet btn-small">
             Contato
           </Link>
-          <a href="https://github.com/WesleyFreitsz/Loja-AltgeekStore" className={footerLink}>
+          <a href="https://github.com/WesleyFreitsz/Loja-AltgeekStore" className="btn btn-quiet btn-small">
             Código no GitHub
           </a>
         </nav>
