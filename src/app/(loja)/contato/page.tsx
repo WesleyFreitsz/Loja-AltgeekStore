@@ -18,7 +18,7 @@ export default function ContactPage() {
             <div aria-hidden="true" className="stamp-lift shrink-0 max-sm:hidden">
               <div className="stamp">
                 <div className="grid h-full place-items-center bg-hoodie">
-                  <Image src="/products/camiseta-fantasma.svg" alt="" width={90} height={90} />
+                  <Image src="/products/art/camiseta-kitsune-da-lua-rosa.webp" alt="" width={90} height={90} />
                 </div>
               </div>
             </div>

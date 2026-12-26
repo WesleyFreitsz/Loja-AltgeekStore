@@ -8,8 +8,8 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
-  title: { default: "AltGeekStore: camiseta, moletom e acessório geek", template: "%s | AltGeekStore" },
-  description: "Loja de demonstração com roupas geek ilustradas, estoque por tamanho e pagamento Pix simulado.",
+  title: { default: "AltGeekStore: camiseta, moletom, caneca e ecobag", template: "%s | AltGeekStore" },
+  description: "Demonstração da Alt Geek Store: estampas góticas e geek, estoque por tamanho e pagamento Pix simulado. A compra de verdade é na Uma Penca.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

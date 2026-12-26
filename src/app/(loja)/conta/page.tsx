@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { logOutAction } from "@/actions/account";
 import { SubmitButton } from "@/components/ActionForm";
@@ -31,6 +32,7 @@ export default async function AccountPage() {
         <h2 className="text-xl">Pedidos</h2>
         {orders.length === 0 ? (
           <div className="press-mark mt-5 px-6 py-10 text-center">
+            <Image src="/products/art/camiseta-so-os-loucos-sabem.webp" alt="" width={144} height={144} className="die-cut mx-auto mb-5 -rotate-6" />
             <p>Você ainda não fez nenhum pedido.</p>
             <Link href="/catalogo" className="btn mt-6">
               Ver o catálogo
@@ -63,9 +65,10 @@ export default async function AccountPage() {
         {favorites.length === 0 ? (
           <>
             <h2 className="text-xl">Favoritos</h2>
-            <p className="press-mark mt-5 px-6 py-10 text-center">
-              Nenhum favorito. Na página do produto, use o botão Guardar nos favoritos.
-            </p>
+            <div className="press-mark mt-5 px-6 py-10 text-center">
+              <Image src="/products/art/camiseta-kitsune-da-lua-rosa.webp" alt="" width={144} height={144} className="die-cut mx-auto mb-5 rotate-6" />
+              <p>Nenhum favorito. Na página do produto, use o botão Guardar nos favoritos.</p>
+            </div>
           </>
         ) : (
           <ProductSheet products={favorites} title={<h2 className="text-xl">Favoritos</h2>} />

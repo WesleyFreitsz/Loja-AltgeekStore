@@ -5,6 +5,7 @@ import { applyCouponAction, removeCouponAction, setQuantityAction } from "@/acti
 import { ActionForm, Field, SubmitButton } from "@/components/ActionForm";
 import { OpenBag } from "@/components/OpenBag";
 import { Totals } from "@/components/Totals";
+import { printOf } from "@/lib/artwork";
 import { formatCents } from "@/lib/money";
 import { loadCart, MAX_PER_LINE, readCart } from "@/server/cart";
 import { expireStaleOrders } from "@/server/orders";
@@ -68,6 +69,7 @@ export default async function CartPage() {
       <div className="mx-auto w-[min(100%-2rem,30rem)] pt-10">
         <OpenBag images={[]}>
           <div className="card px-6 py-10 text-center">
+            <Image src="/products/art/camiseta-spooky-vibes.webp" alt="" width={144} height={144} className="die-cut mx-auto mb-6 -rotate-6" />
             <h1 className="title-cut text-2xl">Sacola vazia</h1>
             <p className="mt-4">Escolha uma peça e um tamanho para começar.</p>
             <Link href="/catalogo" className="btn mt-7">
@@ -80,7 +82,7 @@ export default async function CartPage() {
   }
 
   const missingForFreeShipping = FREE_SHIPPING_FROM_CENTS - totals.subtotalCents;
-  const contents = lines.flatMap(({ image, quantity }) => Array<string>(quantity).fill(image));
+  const contents = lines.flatMap(({ image, quantity }) => Array<string>(quantity).fill(printOf(image) ?? image));
   return (
     <div className="shell pt-9">
       <h1 className="title-cut text-2xl">Sacola</h1>
@@ -96,7 +98,7 @@ export default async function CartPage() {
         <aside aria-label="Resumo" className="card tag lg:sticky lg:top-24 lg:mt-16">
           <Totals {...totals} couponCode={couponCode} />
           {missingForFreeShipping > 0 && (
-            <p className="mt-3 text-sm text-muted">Faltam {formatCents(missingForFreeShipping)} em produtos para o frete sair grátis.</p>
+            <p className="mt-3 text-sm text-muted">Faltam {formatCents(missingForFreeShipping)} em produtos para o frete desta demonstração sair grátis.</p>
           )}
           <div className="perforated mt-5 pt-5">
             {couponCode ? (
@@ -112,7 +114,7 @@ export default async function CartPage() {
               </form>
             ) : (
               <ActionForm action={applyCouponAction} className="grid grid-cols-[1fr_auto] items-end gap-3">
-                <Field name="code" label="Cupom" required maxLength={20} autoCapitalize="characters" />
+                <Field name="code" label="Cupom da demonstração" required maxLength={20} autoCapitalize="characters" />
                 <SubmitButton className="btn btn-quiet">Aplicar</SubmitButton>
               </ActionForm>
             )}

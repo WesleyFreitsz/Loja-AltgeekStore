@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ProductSheet } from "@/components/ProductSheet";
 import { CATEGORIES, CATEGORY_KEYS, SIZES } from "@/lib/catalog";
@@ -72,6 +73,7 @@ export default async function CatalogPage({ searchParams }: PageProps<"/catalogo
         ) : (
           <div className="sheet pt-3">
             <div className="press-mark px-6 py-16 text-center">
+              <Image src="/products/art/camiseta-gato-da-meia-noite.webp" alt="" width={144} height={144} className="die-cut mx-auto mb-6 rotate-6" />
               <h2 className="text-xl">Nada com esse filtro</h2>
               <p className="mt-3">Tente outra palavra, outro tamanho ou um preço maior.</p>
               <Link href="/catalogo" className="btn mt-7">

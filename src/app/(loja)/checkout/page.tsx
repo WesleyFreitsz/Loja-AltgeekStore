@@ -25,7 +25,13 @@ export default async function CheckoutPage() {
               <p className="max-w-[46ch]">
                 Invente um endereço. Esta loja é uma demonstração, nada será enviado e nenhum documento é pedido.
               </p>
-              <Image src="/stickers/caminhao.png" alt="" width={140} height={93} className="die-cut hidden shrink-0 rotate-6 sm:block" />
+              <Image
+                src="/products/art/moletom-arcada-da-neblina.webp"
+                alt=""
+                width={128}
+                height={128}
+                className="die-cut hidden shrink-0 rotate-6 sm:block"
+              />
             </div>
             <ActionForm action={checkoutAction} className="perforated mt-6 grid gap-4 pt-6 sm:grid-cols-6">
               <input type="hidden" name="checkoutKey" value={randomUUID()} />

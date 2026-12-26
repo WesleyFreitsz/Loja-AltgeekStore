@@ -4,6 +4,7 @@ import { CATEGORIES, CATEGORY_KEYS } from "@/lib/catalog";
 import { loadCart, readCart } from "@/server/cart";
 import { getUser } from "@/server/session";
 import { BagIcon, PanelIcon, UserIcon } from "./icons";
+import { OfficialStoreLink } from "./OfficialStoreLink";
 
 const face = (color: string) => ({ "--face": color }) as CSSProperties;
 
@@ -13,7 +14,7 @@ function SearchForm({ id, className }: { id: string; className: string }) {
       <label htmlFor={id} className="sr-only">
         Buscar produto
       </label>
-      <input id={id} name="busca" type="search" maxLength={60} placeholder="Buscar: lámen, robô, gato" className="input min-w-0 grow" />
+      <input id={id} name="busca" type="search" maxLength={60} placeholder="Buscar: kitsune, gato, lua" className="input min-w-0 grow" />
       <button type="submit" className="btn btn-purple btn-small">
         Buscar
       </button>
@@ -28,10 +29,11 @@ export async function Header() {
     <header className="contents">
       <div className="notice">
         <div className="shell flex items-center justify-between gap-3 py-1.5 sm:justify-center">
-          <p>Loja de demonstração: nada é cobrado nem enviado.</p>
-          <Link href="/sobre" className="btn btn-quiet btn-small">
-            Entenda
-          </Link>
+          <p>
+            <strong>Aqui é demonstração</strong>
+            <span className="max-sm:hidden">, nada é cobrado nem enviado</span>. A compra de verdade é na Uma Penca.
+          </p>
+          <OfficialStoreLink className="btn btn-quiet btn-small shrink-0">Loja oficial</OfficialStoreLink>
         </div>
       </div>
       <div className="topcard card shell">

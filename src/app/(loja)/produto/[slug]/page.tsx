@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { toggleFavoriteAction } from "@/actions/favorites";
 import { SubmitButton } from "@/components/ActionForm";
 import { BagForm } from "@/components/BagForm";
+import { OfficialStoreLink } from "@/components/OfficialStoreLink";
 import { PriceTag } from "@/components/PriceTag";
 import { ProductSheet } from "@/components/ProductSheet";
 import { Sticker } from "@/components/Sticker";
+import { photoOf, printOf } from "@/lib/artwork";
 import { CATEGORIES } from "@/lib/catalog";
 import { findProduct, isFavorite, listRelated } from "@/server/products";
 import { getUser } from "@/server/session";
@@ -27,29 +30,39 @@ export default async function ProductPage({ params }: PageProps<"/produto/[slug]
   const [related, favorite] = await Promise.all([listRelated(product), user ? isFavorite(user.id, product.id) : false]);
   const available = product.variants.filter((variant) => variant.stock > 0);
   const { face, label, singular } = CATEGORIES[product.category];
+  const print = printOf(product.image);
 
   return (
     <div className="shell pt-7 lg:pt-10">
       <div className="grid gap-10 lg:grid-cols-[7fr_5fr] lg:gap-14">
-        <div className="sheet flex h-fit flex-col lg:sticky lg:top-24" data-product-sticker="">
-          <div className="sheet-head">
-            <span className="vinyl" style={{ "--face": face } as CSSProperties}>
-              {singular}
-            </span>
-            <span aria-hidden="true" className="hang-hole" />
+        <div>
+          <div className="sheet" data-product-sticker="">
+            <div className="sheet-head">
+              <span className="vinyl" style={{ "--face": face } as CSSProperties}>
+                {singular}
+              </span>
+              <span aria-hidden="true" className="hang-hole" />
+            </div>
+            <div className="peels grid aspect-square p-5 sm:p-10 lg:aspect-auto lg:h-[min(36rem,calc(100dvh-15rem))]" data-tilts="">
+              <Sticker src={product.image} alt={product.name} tilt={-4} priority holographic />
+            </div>
+            <div aria-hidden="true" className="ink-bar" />
           </div>
-          <div className="peels grid aspect-square p-5 sm:p-10 lg:aspect-auto lg:h-[min(36rem,calc(100dvh-15rem))]" data-tilts="">
-            <Sticker src={product.image} alt={`Ilustração: ${product.name}`} tilt={-4} priority holographic />
+          <div className="mt-10 grid grid-cols-2 items-center justify-items-center gap-6 sm:gap-10">
+            <figure className="snapshot only:col-span-2">
+              <Image src={photoOf(product.image)} alt={`Foto: ${product.name}`} width={400} height={500} className="h-auto w-full" />
+              <figcaption>Foto da loja oficial</figcaption>
+            </figure>
+            {print && <Image src={print} alt="Estampa vista de perto" width={384} height={384} className="die-cut h-auto w-full max-w-72 rotate-6" />}
           </div>
-          <div aria-hidden="true" className="ink-bar" />
         </div>
         <div>
-          <h1 className="title-cut text-2xl">{product.name}</h1>
+          <h1 className="title-cut text-2xl lg:text-[min(4.2vw,3.5rem)]">{product.name}</h1>
           <PriceTag cents={product.priceCents} className="mt-6 text-[2.75rem]" />
           <p className="mt-7 max-w-[52ch]">{product.description}</p>
           <BagForm className="mt-7 grid gap-7">
             <fieldset>
-              <legend className="mb-3 font-bold">Tamanho</legend>
+              <legend className="mb-3 font-bold">Tamanho, com estoque de demonstração</legend>
               <div className="flex flex-wrap gap-3.5">
                 {product.variants.map(({ id, size, stock }) => (
                   <label key={id} className="chip">
@@ -75,6 +88,15 @@ export default async function ProductPage({ params }: PageProps<"/produto/[slug]
           <form action={toggleFavoriteAction.bind(null, product.slug)} className="mt-5 grid">
             <SubmitButton className="btn btn-quiet">{favorite ? "Tirar dos favoritos" : "Guardar nos favoritos"}</SubmitButton>
           </form>
+          {product.storeUrl && (
+            <section className="card mt-9 grid gap-4 p-5 sm:p-6">
+              <h2 className="text-xl">Quer a peça de verdade?</h2>
+              <p>A sacola daqui é de demonstração. Esta peça existe e está à venda na Uma Penca, a loja oficial.</p>
+              <OfficialStoreLink href={product.storeUrl} className="btn btn-purple min-h-14 text-lg">
+                Comprar na loja oficial
+              </OfficialStoreLink>
+            </section>
+          )}
           {product.details.length > 0 && (
             <ul className="perforated mt-9 list-disc space-y-1 pt-6 pl-5">
               {product.details.map((detail) => (

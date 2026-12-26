@@ -27,7 +27,7 @@ export function BagIcon({ className = "size-9" }: IconProps) {
       <path d="M17 17C17 5 31 5 31 17" fill="none" stroke="#56158f" strokeWidth="2.6" />
       <path d="M9.5 15h29l1.5 5H8z" fill="#5d1a4c" />
       <path d="M8 19.5h32l2.3 22.8a2 2 0 0 1-2 2.2H7.7a2 2 0 0 1-2-2.2z" fill="#ff9ccd" stroke="#2c0051" strokeWidth="2" strokeLinejoin="round" />
-      <path d="M34 19.5h6l2.3 22.8a2 2 0 0 1-2 2.2H36z" fill="#a13470" fillOpacity=".25" />
+      <path d="M34 19.5h6l2.3 22.8a2 2 0 0 1-2 2.2H36z" fill="#b0145a" fillOpacity=".25" />
       <path d="M20 27h3v2h2v-2h3v2h2v4h-2v2h-2v2h-4v-2h-2v-2h-2v-4h2z" fill="#fff" />
     </svg>
   );
@@ -44,6 +44,12 @@ export const PanelIcon = (props: IconProps) => (
   <Icon {...props}>
     <path d="M5 9h22M5 16h22M5 23h22" />
     <path d="M11 6v6M21 13v6M14 20v6" />
+  </Icon>
+);
+
+export const NewTabIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M13 7H6v19h19v-7M18 5h9v9M27 5L15 17" />
   </Icon>
 );
 

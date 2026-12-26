@@ -11,8 +11,8 @@ export default function ErrorPage({ reset }: { reset: () => void }) {
           <span aria-hidden="true" className="hang-hole mx-auto" />
         </div>
         <div className="px-4 pt-8 pb-6 text-center">
-          <div className="misprint mx-auto size-52" style={{ "--art": 'url("/products/moletom-robo.svg")' } as CSSProperties}>
-            <Image src="/products/moletom-robo.svg" alt="" width={208} height={208} />
+          <div className="misprint mx-auto size-52" style={{ "--art": 'url("/products/art/camiseta-kitsune-da-lua-rosa.webp")' } as CSSProperties}>
+            <Image src="/products/art/camiseta-kitsune-da-lua-rosa.webp" alt="" width={208} height={208} />
           </div>
           <h1 className="title-cut mt-7 text-2xl">Deu erro do nosso lado</h1>
           <p className="mt-4">Saiu torto da impressão. Sua sacola continua guardada.</p>

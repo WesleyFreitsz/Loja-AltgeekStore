@@ -10,7 +10,7 @@ export default function NotFound() {
         </div>
         <div className="px-4 pt-8 pb-6 text-center">
           <div className="mx-auto size-64">
-            <Sticker src="/products/camiseta-fantasma.svg" alt="" tilt={-6} peeled />
+            <Sticker src="/products/art/camiseta-boo.webp" alt="" tilt={-6} peeled />
           </div>
           <h1 className="title-cut mt-6 text-2xl">Esta página sumiu</h1>
           <p className="mt-4">Alguém descolou o que estava aqui, ou o endereço está errado.</p>
