@@ -1,63 +1,26 @@
-"use client";
-
 import Link from "next/link";
+import { OfficialStoreLink } from "./OfficialStoreLink";
 
-export default function Footer() {
+export function Footer() {
   return (
-    <footer className="bg-surface-container text-on-surface w-full py-12 px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-3 gap-8 mt-auto">
-      {/* Brand / Identity */}
-      <div className="flex flex-col gap-4">
-        <Link href="/" className="font-display text-2xl text-primary font-bold italic tracking-tighter">
-          AltGeekStore
-        </Link>
-        <p className="font-body text-sm text-on-surface-variant max-w-xs">
-          Loja alternativa com produtos que fogem do comum. 
+    <footer className="footer">
+      <div className="shell flex flex-wrap items-center justify-between gap-x-10 gap-y-5 py-8">
+        <p className="max-w-[44ch]">
+          <strong>Projeto de portfólio, sem fins comerciais.</strong> Os produtos existem e estão à venda na loja oficial. Feito por
+          Wesley Freitas.
         </p>
-      </div>
-
-      {/* Links */}
-      <div className="flex flex-col gap-3">
-        <h4 className="font-label text-xs font-bold text-on-surface mb-2 uppercase tracking-widest">
-          Ajuda & Suporte
-        </h4>
-        <Link href="/sobre" className="font-body text-sm text-on-surface-variant hover:text-primary transition-colors">
-          Sobre a Loja
-        </Link>
-        <Link href="/contato" className="font-body text-sm text-on-surface-variant hover:text-primary transition-colors">
-          Fale Conosco
-        </Link>
-        <Link href="/faq" className="font-body text-sm text-on-surface-variant hover:text-primary transition-colors">
-          Dúvidas Frequentes
-        </Link>
-        <Link href="/politicas" className="font-body text-sm text-on-surface-variant hover:text-primary transition-colors">
-          Políticas de Troca
-        </Link>
-      </div>
-
-      {/* Social & Copyright */}
-      <div className="flex flex-col gap-4">
-        <h4 className="font-label text-xs font-bold text-on-surface mb-2 uppercase tracking-widest">
-          Siga a AltGeek
-        </h4>
-        <div className="flex gap-4">
-          <button 
-            onClick={() => window.location.href = "https://www.linkedin.com/in/wesleyfreitasz/"}
-            className="w-10 h-10 bg-surface-container-high rounded-full flex items-center justify-center hover:bg-secondary hover:text-white transition-all shadow-sm"
-          >
-            <span className="material-symbols-outlined text-lg">public</span>
-          </button>
-          <button 
-            onClick={() => window.location.href = "https://www.linkedin.com/in/wesleyfreitasz/"}
-            className="w-10 h-10 bg-surface-container-high rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-all shadow-sm"
-          >
-            <span className="material-symbols-outlined text-lg">photo_camera</span>
-          </button>
-        </div>
-        <div className="mt-auto pt-8 border-t border-outline-variant/30">
-          <p className="font-body text-xs text-on-surface-variant">
-            © 2026 AltGeekStore. Criado com ❤️ para Geeks.
-          </p>
-        </div>
+        <nav aria-label="Rodapé" className="flex flex-wrap gap-4">
+          <OfficialStoreLink className="btn btn-purple btn-small">Ir para a loja oficial</OfficialStoreLink>
+          <Link href="/sobre" className="btn btn-quiet btn-small">
+            Sobre a loja
+          </Link>
+          <Link href="/contato" className="btn btn-quiet btn-small">
+            Contato
+          </Link>
+          <a href="https://github.com/WesleyFreitsz/Loja-AltgeekStore" className="btn btn-quiet btn-small">
+            Código no GitHub
+          </a>
+        </nav>
       </div>
     </footer>
   );

@@ -1,89 +1,118 @@
 @import "tailwindcss";
+@import "./styles/sticker.css" layer(components);
+@import "./styles/controls.css" layer(components);
+@import "./styles/paper.css" layer(components);
+@import "./styles/places.css" layer(components);
 
 @theme {
-  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui;
-  --font-display: var(--font-plus-jakarta);
-  --font-label: var(--font-space-grotesk);
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+  --color-ink: #2c0051;
+  --color-muted: #5b4566;
+  --color-line: #cdbbd9;
+  --color-page: #f6f2fa;
+  --color-liner: #e9dff4;
+  --color-pink: #ff80bf;
+  --color-magenta: #b0145a;
+  --color-purple: #6a1fb0;
+  --color-green: #006b5f;
+  --color-error: #b0103a;
+  --color-tee: #f2c14b;
+  --color-hoodie: #ff9ccf;
+  --color-accessory: #cdb4f5;
 
-  /* Design Tokens from AltGeekStore */
-  --color-primary: #a13470;
-  --color-primary-container: #ff80bf;
-  --color-on-primary: #ffffff;
-  --color-on-primary-container: #790f4f;
-  
-  --color-secondary: #8127cf;
-  --color-secondary-container: #9c48ea;
-  --color-on-secondary: #ffffff;
-  --color-on-secondary-container: #fffbff;
-  
-  --color-tertiary: #006b5f;
-  --color-tertiary-container: #00c0ac;
-  --color-on-tertiary: #ffffff;
-  --color-on-tertiary-container: #004840;
+  --font-sans: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+  --font-display: "Dela Gothic One", "Zen Kaku Gothic New", sans-serif;
+  --font-print: "M PLUS 1 Code", "Courier New", monospace;
 
-  --color-background: #fef9f0;
-  --color-on-background: #1d1c16;
-  
-  --color-surface: #fef9f0;
-  --color-surface-variant: #e7e2d9;
-  --color-on-surface: #1d1c16;
-  --color-on-surface-variant: #544249;
-  
-  --color-outline: #877179;
-  --color-outline-variant: #dac0c9;
-  
-  --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #f8f3ea;
-  --color-surface-container: #f2ede4;
-  --color-surface-container-high: #ece8df;
-  --color-surface-container-highest: #e7e2d9;
+  --text-*: initial;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.35;
+  --text-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --text-xl--line-height: 1.2;
+  --text-2xl: clamp(2rem, 1.35rem + 2.8vw, 3.5rem);
+  --text-2xl--line-height: 1.18;
+  --text-3xl: clamp(2.5rem, 1.25rem + 5.2vw, 5rem);
+  --text-3xl--line-height: 1.12;
 
-  --color-on-secondary-fixed: #2c0051;
-  --color-secondary-fixed: #f0dbff;
-  --color-primary-fixed-dim: #ffafd2;
+  --radius-*: initial;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
 
-  /* Custom Spacing */
-  --spacing-gutter: 24px;
-  --spacing-container-max: 1280px;
-  --spacing-margin-mobile: 16px;
-  --spacing-margin-desktop: 64px;
-
-  /* Custom Radius */
-  --radius-xl: 0.75rem;
-  --radius-2xl: 1rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
-  body {
-    background-color: var(--color-background);
-    background-image: radial-gradient(var(--color-outline-variant) 1px, transparent 1px);
-    background-size: 24px 24px;
-    color: var(--color-on-background);
+  html {
+    scroll-padding-top: 6rem;
   }
 
-  .material-symbols-outlined {
-    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-    display: inline-block;
-    line-height: 1;
-    text-transform: none;
-    letter-spacing: normal;
-    word-wrap: normal;
-    white-space: nowrap;
-    direction: ltr;
+  body {
+    background: var(--color-page) var(--liner-print) 0 0 / 132px;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    overflow-wrap: break-word;
+    --liner-print: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='132' fill='%236a1fb0' fill-opacity='.055'%3E%3Cg transform='rotate(-18 34 34)'%3E%3Cpath d='M22 22h8v4h8v-4h8v4h4v8h-4v4h-4v4h-4v4h-8v-4h-4v-4h-4v-4h-4v-8h4z'/%3E%3C/g%3E%3Cpath d='M99 20l4 11 11 4-11 4-4 11-4-11-11-4 11-4z'/%3E%3Cg transform='rotate(16 34 98)'%3E%3Cpath d='M30 84h8v10h10v8H38v10h-8v-10H20v-8h10z'/%3E%3C/g%3E%3Cpath d='M99 82a15 15 0 1 0 14 21 13 13 0 0 1-14-21z'/%3E%3C/svg%3E");
+  }
+
+  main {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-purple);
+    outline-offset: 5px;
+    border-radius: var(--radius-sm);
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-pink);
+    color: var(--color-ink);
   }
 }
 
 @layer components {
-  .btn-squishy {
-    @apply transition-all duration-75 active:translate-y-1 active:shadow-none;
-    box-shadow: 0 4px 0 theme(--color-on-primary-container);
+  .shell {
+    width: min(100% - 2rem, 80rem);
+    margin-inline: auto;
   }
 
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
+  .title-cut {
+    color: var(--color-purple);
+    text-shadow:
+      0.085em 0 #fff, 0.0785em 0.0325em #fff, 0.06em 0.06em #fff, 0.0325em 0.0785em #fff,
+      0 0.085em #fff, -0.0325em 0.0785em #fff, -0.06em 0.06em #fff, -0.0785em 0.0325em #fff,
+      -0.085em 0 #fff, -0.0785em -0.0325em #fff, -0.06em -0.06em #fff, -0.0325em -0.0785em #fff,
+      0 -0.085em #fff, 0.0325em -0.0785em #fff, 0.06em -0.06em #fff, 0.0785em -0.0325em #fff;
+    filter: drop-shadow(0.01em 0.024em 0 #c5b3d8) drop-shadow(0.03em 0.06em 0.05em rgb(44 0 81 / 0.26));
   }
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation: none !important;
   }
 }

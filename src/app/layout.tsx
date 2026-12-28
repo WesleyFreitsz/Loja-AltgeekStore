@@ -1,63 +1,21 @@
-import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
+import "@fontsource/dela-gothic-one/latin-400.css";
+import "@fontsource/m-plus-1-code/latin-400.css";
+import "@fontsource/m-plus-1-code/latin-700.css";
+import "@fontsource/zen-kaku-gothic-new/latin-400.css";
+import "@fontsource/zen-kaku-gothic-new/latin-700.css";
 import "./globals.css";
-import { CartProvider } from "@/context/CartContext";
-import { AuthProvider } from "@/context/AuthContext";
-import CartSidebar from "@/components/CartSidebar";
-import FavoritesSidebar from "@/components/FavoritesSidebar";
-import { Toaster } from "react-hot-toast";
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  display: "swap",
-});
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
-  title: "AltGeekStore - Kawaii Gear & Geek Fashion",
-  description: "Level up your wardrobe with our latest drops. Cyber-aesthetics meets high-quality gear.",
+  title: { default: "AltGeekStore: camiseta, moletom, caneca e ecobag", template: "%s | AltGeekStore" },
+  description: "Demonstração da Alt Geek Store: estampas góticas e geek, estoque por tamanho e pagamento Pix simulado. A compra de verdade é na Uma Penca.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${plusJakartaSans.variable} ${spaceGrotesk.variable} h-full antialiased`}>
-      <head>
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
-        />
-      </head>
-      <body className="min-h-full flex flex-col font-sans selection:bg-secondary/30">
-        <CartProvider>
-          <AuthProvider>
-            {children}
-            <CartSidebar />
-            <FavoritesSidebar />
-            <Toaster
-              position="bottom-center"
-              toastOptions={{
-                style: {
-                  borderRadius: '16px',
-                  background: '#1d1c16',
-                  color: '#fef9f0',
-                  fontWeight: 'bold',
-                  fontSize: '14px',
-                },
-              }}
-            />
-          </AuthProvider>
-        </CartProvider>
-      </body>
+    <html lang="pt-BR">
+      <body className="flex min-h-dvh flex-col">{children}</body>
     </html>
   );
 }
